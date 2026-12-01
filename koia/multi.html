@@ -1,4 +1,4 @@
-  <!doctype html>
+<!doctype html>
 <html>
   <head>
     <link rel="stylesheet" href="style.css" />
@@ -94,7 +94,6 @@
           <td id="item4"></td>
         </tr>
       </table>
-    
     </div>
   </body>
 
@@ -110,7 +109,7 @@
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
     } =
-     await import("https://www.gstatic.com/firebasejs/12.17.0/firebase-auth.js");
+      await import("https://www.gstatic.com/firebasejs/12.17.0/firebase-auth.js");
     const { getFirestore, doc, setDoc, getDoc } =
       await import("https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js");
 
@@ -335,13 +334,13 @@
       }
       // Run your next action here
     });
-    function renderHP(ct){
-        for(let i = 1; i < ct / 2; i++){
-          $("#hp").append("<img src='images/hp/2.png'/>")
-        }
-          if(ct % 2 == 1){
-            $("#hp").append("<img src='/images/hp/1.png'/>")
-  }
+    function renderHP(ct) {
+      for (let i = 1; i < ct / 2; i++) {
+        $("#hp").append("<img src='images/hp/2.png'/>");
+      }
+      if (ct % 2 == 1) {
+        $("#hp").append("<img src='/images/hp/1.png'/>");
+      }
     }
   </script>
 </html>
