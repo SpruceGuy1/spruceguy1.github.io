@@ -154,6 +154,7 @@
         throw new Error("invalid-save-data");
       }
       player = data.player;
+      renderHP(player.hp)
     }
 
     onAuthStateChanged(auth, (user) => {
