@@ -150,10 +150,10 @@
     }
 
     function applySaveData(data) {
-      if (data?.version !== 1 || !data.player) {
+      if (data?.multi_data?.version !== 1 || !data?.multi_data?.player || !data.multi_data) {
         throw new Error("invalid-save-data");
       }
-      player = data.player;
+      player = data.multi_data.player;
       renderHP(player.hp)
     }
 
