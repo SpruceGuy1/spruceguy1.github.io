@@ -10,8 +10,8 @@ done = []
 not_done = list(range(playerCount))
 values = [0] * playerCount
 # hit or stay function
-def ghos():
-    p = input("Hit or stay?")
+def ghos(k):
+    p = input("Hit or stay, "+names[k]+"?")
 
     if p.lower() in ["hit", "h", "hit me", "hitme", "hit_me"]:
         return True
@@ -23,7 +23,7 @@ def ghos():
 # loop function
 def play(not_don):
     for i in not_don:
-        if ghos():
+        if ghos(i):
             values[i] += random.choice([11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10])
             print("You now have" + str(values[i]))
         else:
