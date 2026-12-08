@@ -102,8 +102,8 @@
     import { translator } from "./translator.js";
     import { koia_multi_tsl } from "./translators/multi.js";
     import { Scene, render, animate } from "./renderer.js";
-    import {addFrame} from '/modules/general/messages.js'
-$("body").append(addFrame())
+    import { addFrame } from "/modules/general/messages.js";
+    $("body").append(addFrame());
     const { initializeApp } =
       await import("https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js");
     const {
@@ -251,25 +251,26 @@ $("body").append(addFrame())
         loginOpen = false;
       }
     });
-    class Option{
-      constructor(typ, dat){
-        this.typ = typ
-        this.dat = dat
-        if(this.typ=="goto"){
-          this.goto = this.dat.goto
+    class Option {
+      constructor(typ, dat) {
+        this.typ = typ;
+        this.dat = dat;
+        if (this.typ == "goto") {
+          this.goto = this.dat.goto;
         }
       }
     }
-    var scenes = [{
-      tslid:"start",
-      options:[
-        new Option("goto", {goto:1}),
-                new Option("goto", {goto:4}),
-        new Option("goto", {goto:9}),
-        new Option("goto", {goto:57}),
-
-      ]
-    }];
+    var scenes = [
+      {
+        tslid: "start",
+        options: [
+          new Option("goto", { goto: 1 }),
+          new Option("goto", { goto: 4 }),
+          new Option("goto", { goto: 9 }),
+          new Option("goto", { goto: 57 }),
+        ],
+      },
+    ];
     var currentScene = scenes[0];
     var player = { id: "rigbos", hp: 10 };
     $(
@@ -368,8 +369,8 @@ $("body").append(addFrame())
         $("#hp").append("<img src='/images/hp/1.png'/>");
       }
     }
-    function gotoScene(n){
-      currentScene = scenes[n]
+    function gotoScene(n) {
+      currentScene = scenes[n];
     }
   </script>
 </html>
