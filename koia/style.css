@@ -61,3 +61,8 @@
   color: white;
   background-color: #00ff00;
 }
+.center{
+  position: absolute;
+  top: 36%;
+  left: 36%; 
+}
