@@ -762,8 +762,12 @@
               iter[1][candidate] === iter[0][candidate],
           );
           const prey =
-            ordered.find((candidate) => ["H", "h"].includes(iter[0][candidate])) ??
-            ordered.find((candidate) => ["J", "j"].includes(iter[0][candidate])) ??
+            ordered.find((candidate) =>
+              ["H", "h"].includes(iter[0][candidate]),
+            ) ??
+            ordered.find((candidate) =>
+              ["J", "j"].includes(iter[0][candidate]),
+            ) ??
             ordered.find((candidate) => iter[0][candidate] === "B");
           const vacatedTile = tile === "z" ? "O" : "_";
           if (prey !== undefined) {
@@ -783,7 +787,9 @@
             const nearby = getNeighbors(candidate, currentPGS);
             let cost = 0;
 
-            if (nearby.some((n) => ["H", "h", "J", "j", "B"].includes(iter[0][n]))) {
+            if (
+              nearby.some((n) => ["H", "h", "J", "j", "B"].includes(iter[0][n]))
+            ) {
               cost -= 1;
             }
 
