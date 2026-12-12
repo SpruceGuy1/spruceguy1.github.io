@@ -209,18 +209,31 @@
         grow = new Array(data.length).fill(true);
       }
       $("#loadData").click(function () {
+        const saved = prompt("Paste your data here:")?.trim();
+        if (!saved) return;
+
+        const match =
+          /^(?:([1-9][0-9]*):)?([OS0123456789xyTtHhCcJjBz_]+)$/.exec(saved);
+        const tiles = match?.[2];
+        const pgs = match?.[1] ? Number(match[1]) : Math.sqrt(tiles?.length);
+        if (
+          !tiles ||
+          !Number.isSafeInteger(pgs) ||
+          !Number.isSafeInteger(pgs ** 2) ||
+          tiles.length > pgs ** 2
+        ) {
+          alert("Invalid Aftos save data.");
+          return;
+        }
+
+        currentPGS = pgs;
         turns = 0;
         $("#time").text(turns);
-        var d = prompt("Paste your data here:");
-        if (d) {
-          loadData(d);
-
-          //  render(document.getElementById("render"), scene.data);
-          render(document.getElementById("render"), scene.data, {
-            pixelGrid: true,
-            pgs: currentPGS || 4,
-          });
-        }
+        loadData(tiles);
+        render(document.getElementById("render"), scene.data, {
+          pixelGrid: true,
+          pgs: currentPGS,
+        });
       });
       loadData(data);
       //  render(document.getElementById("render"), scene.data);
@@ -229,7 +242,7 @@
         pgs: currentPGS || 4,
       });
       $("#getData").click(function () {
-        $("#data").text(data.join(""));
+        $("#data").text(`${currentPGS}:${data.join("")}`);
       });
       /* $("#mapSelect").change(function () {
         console.log("mapSelect changed");
@@ -731,48 +744,13 @@
           }
         }
         iter[1] = [...iter[0]];
-        //move carnivores
+        // Move carnivores from the phase input and reserve tiles in the output.
         for (let index = 0; index < iter[0].length; index++) {
           const tile = iter[0][index];
           if (tile !== "C" && tile !== "c" && tile !== "z") {
             continue;
           }
           const neighbors = getNeighbors(index, currentPGS);
-          let adultTarget = undefined;
-          let juvenileTarget = undefined;
-          let babyTarget = undefined;
-          adultTarget = [
-            index + currentPGS,
-            index + 1,
-            index - currentPGS,
-            index - 1,
-          ].find((c) => {
-            return (
-              neighbors.includes(c) &&
-              ["H", "h"].includes(iter[0][c]) &&
-              ["H", "h"].includes(iter[1][c])
-            );
-          });
-          juvenileTarget = [
-            index + currentPGS,
-            index + 1,
-            index - currentPGS,
-            index - 1,
-          ].find((c) => {
-            return (
-              neighbors.includes(c) &&
-              ["J", "j"].includes(iter[0][c]) &&
-              ["J", "j"].includes(iter[1][c])
-            );
-          });
-          babyTarget = [
-            index + currentPGS,
-            index + 1,
-            index - currentPGS,
-            index - 1,
-          ].find((c) => {
-            neighbors.includes(c) && iter[0][c] == "B" && iter[1][c] == "B";
-          });
           const ordered = [
             index + currentPGS, // down
             index + 1, // right
@@ -781,18 +759,31 @@
           ].filter(
             (candidate) =>
               neighbors.includes(candidate) &&
-              candidate < iter[0].length &&
-              (iter[0][candidate] === "_" || iter[0][candidate] === "S") &&
               iter[1][candidate] === iter[0][candidate],
           );
+          const prey =
+            ordered.find((candidate) => ["H", "h"].includes(iter[0][candidate])) ??
+            ordered.find((candidate) => ["J", "j"].includes(iter[0][candidate])) ??
+            ordered.find((candidate) => iter[0][candidate] === "B");
+          const vacatedTile = tile === "z" ? "O" : "_";
+          if (prey !== undefined) {
+            iter[1][index] = vacatedTile;
+            iter[1][prey] = "z";
+            if (tile === "z") grow[index] = false;
+            continue;
+          }
+
           let destination;
           let lowestCost = Infinity;
 
           for (const candidate of ordered) {
+            if (iter[0][candidate] !== "_" && iter[0][candidate] !== "S") {
+              continue;
+            }
             const nearby = getNeighbors(candidate, currentPGS);
             let cost = 0;
 
-            if (nearby.some((n) => new Set("HhJjB").has(iter[0][n]))) {
+            if (nearby.some((n) => ["H", "h", "J", "j", "B"].includes(iter[0][n]))) {
               cost -= 1;
             }
 
@@ -803,40 +794,10 @@
           }
 
           if (destination !== undefined) {
-            let t = "_";
-            if (tile == "z") {
-              t = "O";
-              grow[index] = false;
-            }
-            iter[0][index] = t;
-            iter[0][destination] = tile === "c" ? "O" : "c";
+            iter[1][index] = vacatedTile;
+            iter[1][destination] = tile === "c" ? "O" : "c";
+            if (tile === "z") grow[index] = false;
             if (tile === "c") grow[destination] = false;
-          }
-          if (adultTarget !== undefined) {
-            if (tile == "z") {
-              iter[1][index] = "O";
-
-              grow[index] = false;
-            } else {
-              iter[1][index] = "_";
-            }
-            iter[1][adultTarget] = "z";
-          } else if (juvenileTarget !== undefined) {
-            if (tile == "z") {
-              iter[1][index] = "O";
-              grow[index] = false;
-            } else {
-              iter[1][index] = "_";
-            }
-            iter[1][juvenileTarget] = "z";
-          } else if (babyTarget !== undefined) {
-            if (tile == "z") {
-              iter[1][index] = "O";
-              grow[index] = false;
-            } else {
-              iter[1][index] = "_";
-            }
-            iter[1][babyTarget] = "z";
           } else if (tile == "c") {
             iter[1][index] = "O";
             grow[index] = false;
