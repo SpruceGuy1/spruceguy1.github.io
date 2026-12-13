@@ -59,53 +59,47 @@ export var koia_multi_tsl = {
     "tok-las": "o open e musi",
     "tok-sit": "<span class='sit'>o open e musi</span>",
   },
-  los:{
+  los: {
     en: "Log in or sign up",
     fbz: "logi hot krëa hakontem",
     "tok-las": "o kepeken sijelo linluwi anu o pali e sijelo linluwi",
-    "tok-sit": "<span class='sit'> o kepeken sijelo anu o pali e sijelo</span>"
-
+    "tok-sit": "<span class='sit'> o kepeken sijelo anu o pali e sijelo</span>",
   },
-  email:{
-    en:"Email address",
-    fbz:"Lokatijo E-postet",
+  email: {
+    en: "Email address",
+    fbz: "Lokatijo E-postet",
     "tok-las": "nimi linluwi pi ilo pi lipu toki",
     "tok-sit": "<span class='sit'>nimi linluwi pi ilo pi(lipu toki)</span>",
-
   },
-  password:{
-    en:"Password",
+  password: {
+    en: "Password",
     fbz: "Frase logit",
     "tok-las": "nimi open pi sijelo linluwi",
-    "tok-sit": "<span class='sit'>nimi open pi sijelo linluwi</span>"
+    "tok-sit": "<span class='sit'>nimi open pi sijelo linluwi</span>",
   },
-  login:{
-    en:"Log In",
-    fbz:"logi",
+  login: {
+    en: "Log In",
+    fbz: "logi",
     "tok-las": "o kepeken",
-    "tok-sit": "<span class='sit'>o kepeken</span>"
+    "tok-sit": "<span class='sit'>o kepeken</span>",
   },
-  signup:{
-        en:"Sign Up",
-    fbz:"krëa",
+  signup: {
+    en: "Sign Up",
+    fbz: "krëa",
     "tok-las": "o pali",
-    "tok-sit": "<span class='sit'>o pali</span>"
-
-
+    "tok-sit": "<span class='sit'>o pali</span>",
   },
-  save:{
-    en:"Save",
-    fbz:"Salwe",
-    "tok-las":"o pana tawa linluwi",
-    "tok-sit": "<span class='sit'>o pana tawa linluwi</span>"
-
+  save: {
+    en: "Save",
+    fbz: "Salwe",
+    "tok-las": "o pana tawa linluwi",
+    "tok-sit": "<span class='sit'>o pana tawa linluwi</span>",
   },
-  load:{
-    en:"Load",
+  load: {
+    en: "Load",
     fbz: "Utilisa datam tëijam",
-    
-    "tok-las":"o kepeken sona linluwi",
-    "tok-sit": "<span class='sit'>o kepeken sona linluwi</span>"
-  }
 
+    "tok-las": "o kepeken sona linluwi",
+    "tok-sit": "<span class='sit'>o kepeken sona linluwi</span>",
+  },
 };
