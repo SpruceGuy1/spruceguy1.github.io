@@ -27,11 +27,11 @@
     <div id="goog">
       <form id="login">
         <label>
-          Login Email
+          <span id='logintext'>Login</span> <span class='email'>Email</span>
           <input id="log-email" type="email" required />
         </label>
         <label>
-          Password
+          <span class='password'>Password</span>
           <input id="log-pword" type="password" required />
         </label>
         <button id="login-submit" type="submit" disabled>Log In</button>
@@ -39,23 +39,25 @@
 
       <form id="register">
         <label>
-          Register Email
+          <span id='signup'>Sign Up</span> <span class='email'>Email</span>
           <input id="reg-email" type="email" required />
         </label>
         <label>
-          Password
+          <span class='password'>Password</span>
           <input id="reg-pword" type="password" required />
         </label>
         <button id="register-submit" type="submit" disabled>Register</button>
       </form>
+          </div>
+
       <button id="save-btn" type="button" disabled>
         Save Progress To Your Account
       </button>
       <button id="load-btn" type="button" disabled>
         Get Your Saved Progress
       </button>
+          
       <span id="status"></span>
-    </div>
     <div id="sub">
       <h3 id="header"></h3>
       <button id="attack">Attack</button>
@@ -298,6 +300,16 @@
       $("#sec").html(tsl[clang]["use-secondary"]);
       $("#offhand").html(tsl[clang]["offhand"]);
       $("#start").html(tsl[clang]["start"]);
+      var lt = (i,k)=>{
+        $(i).html(tsl[clang][k])
+      }
+      lt("#openlogin", "los")
+      lt("#logintext", "login")
+      lt(".email", "email")
+      lt(".password", "password")
+      lt("#signup", "signup")
+      lt("#login-submit", "login")
+      lt("#register-submit", "signup")
     }
     $("#lang").change(loadLang);
     loadLang();
@@ -362,6 +374,7 @@
       // Run your next action here
     });
     function renderHP(ct) {
+      $("#hp").html("")
       for (let i = 1; i <= ct / 2; i++) {
         $("#hp").append("<img src='/images/hp/2.png'/>");
       }
