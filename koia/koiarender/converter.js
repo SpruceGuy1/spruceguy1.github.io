@@ -19,7 +19,7 @@ function style(a, b) {
   }
   return retval;
 }
-export function convert(d) {
+/*export function convert(d) {
   var retval = {
     "kr-type": "2d-color",
     "kr-data": {
@@ -53,7 +53,7 @@ export function convert(d) {
             4: (1,2)
             5: (2,3)
             6: (2,3)
-            */
+            *//*
       function tween(x1, y1, x2, y2) {
         return { x: (x1 + x2) / 2, y: (y1 + y2) / 2 };
       }
@@ -71,4 +71,57 @@ export function convert(d) {
     retval["kr-data"].text.push(t);
   }
   return retval;
+}
+*/
+export function convert(d) {
+  if (d?.["kr-type"] !== "map") {
+    throw new Error("Expected a map");
+  }
+
+  const points = d.nodes.map((node) => ({
+    ref: node.ref,
+    x: node.x,
+    y: node.y,
+    oval: {
+      color: node.color || "#000000",
+      pxwidth: 8,
+      pxheight: 8,
+    },
+  }));
+
+  const nodesByRef = new Map(points.map((point) => [point.ref, point]));
+  const lines = [];
+  const text = [];
+
+  for (const way of d.ways) {
+    if (!Array.isArray(way.data) || way.data.length < 2) continue;
+
+    const nodes = way.data.map((ref) => nodesByRef.get(ref));
+    if (nodes.some((node) =>
+      !node || !Number.isFinite(node.x) || !Number.isFinite(node.y)
+    )) {
+      continue;
+    }
+
+    lines.push({
+      ref: way.ref,
+      color: way.color || (way.tags && style(1, way).color) || "#000000",
+      points: way.data,
+    });
+
+    if (way.tags?.name) {
+      const first = nodes[Math.floor((nodes.length - 1) / 2)];
+      const second = nodes[Math.ceil((nodes.length - 1) / 2)];
+      text.push({
+        x: (first.x + second.x) / 2,
+        y: (first.y + second.y) / 2,
+        text: way.tags.name,
+      });
+    }
+  }
+
+  return {
+    "kr-type": "2d-color",
+    "kr-data": { points, lines, areas: [], text },
+  };
 }
