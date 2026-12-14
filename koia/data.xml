@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="CGImap 0.0.2">
+    <bounds minlat="-90" minlon="-180" maxlat="90" maxlon="180"/>
+    <node id="1" lat="-15" lon="-15" user="SpruceGuy" uid="1" visible="true" version="1" changeset="1" timestamp="2026-12-14T7:22:17Z"/>
+    <node id="2" lat="-15" lon="15" user="SpruceGuy" uid="1" visible="true" version="1" changeset="1" timestamp="2026-12-14T7:22:17Z"/>
+    <node id="3" lat="15" lon="-15" user="SpruceGuy" uid="1" visible="true" version="1" changeset="1" timestamp="2026-12-14T7:22:17Z"/>
+    <node id="4" lat="15" lon="15" user="SpruceGuy" uid="1" visible="true" version="1" changeset="1" timestamp="2026-12-14T7:22:17Z"/>
+    <way id="5" user="SpruceGuy" uid="1" visible="true" version="1" changeset="2" timestamp="2026-12-14T11:47:08Z">
+  <nd ref="1"/>
+  <nd ref="2"/>
+  <tag k="highway" v="trunk"/>
+  <tag k="name" v="test test"/>
+ </way>
+ <way id="6" user="SpruceGuy" uid="1" visible="true" version="1" changeset="3">
+  <nd ref="3"/>
+  <nd ref="4"/>
+
+  <tag k="highway" v="secondary"/>
+  <tag k="name" v="secondary rd."/>
+ </way>
+</osm>
