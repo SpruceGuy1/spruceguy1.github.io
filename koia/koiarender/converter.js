@@ -53,7 +53,7 @@ function style(a, b) {
             4: (1,2)
             5: (2,3)
             6: (2,3)
-            *//*
+            */ /*
       function tween(x1, y1, x2, y2) {
         return { x: (x1 + x2) / 2, y: (y1 + y2) / 2 };
       }
@@ -97,9 +97,11 @@ export function convert(d) {
     if (!Array.isArray(way.data) || way.data.length < 2) continue;
 
     const nodes = way.data.map((ref) => nodesByRef.get(ref));
-    if (nodes.some((node) =>
-      !node || !Number.isFinite(node.x) || !Number.isFinite(node.y)
-    )) {
+    if (
+      nodes.some(
+        (node) => !node || !Number.isFinite(node.x) || !Number.isFinite(node.y),
+      )
+    ) {
       continue;
     }
 
