@@ -83,23 +83,24 @@
 
           // Render GeoJSON on the Leaflet map
           const osmLayer = L.geoJSON(geojsonData, {
-       /*     style: {
+            /*     style: {
               color: "#0066ff",
               weight: 2,
               fillOpacity: 0.25,
             },*/
-style: (feature) => {
-  const highway =
-    feature.properties?.highway ?? feature.properties?.tags?.highway;
+            style: (feature) => {
+              const highway =
+                feature.properties?.highway ??
+                feature.properties?.tags?.highway;
 
-  if (highway === "trunk") {
-    return { color: "#65a765", weight: 4 };
-  }
-  if (highway === "secondary") {
-    return { color: "#e6bb45", weight: 3 };
-  }
-  return { color: "#888888", weight: 2, fillOpacity: 0.25 };
-},
+              if (highway === "trunk") {
+                return { color: "#65a765", weight: 4 };
+              }
+              if (highway === "secondary") {
+                return { color: "#e6bb45", weight: 3 };
+              }
+              return { color: "#888888", weight: 2, fillOpacity: 0.25 };
+            },
             onEachFeature: function (feature, layer) {
               if (
                 feature.properties &&

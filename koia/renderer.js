@@ -44,7 +44,7 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
   const points = Array.isArray(data.points) ? data.points : [];
   const lines = Array.isArray(data.lines) ? data.lines : [];
   const areas = Array.isArray(data.areas) ? data.areas : [];
-  const text = Array.isArray(data.text) ? data.text : []
+  const text = Array.isArray(data.text) ? data.text : [];
   const canvas = document.createElement("canvas");
   // const size = Math.max(1, Math.min(el.clientWidth || 600, 600));
   const size = pixelGrid
@@ -92,7 +92,12 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
       x: offsetX + (point.x - minX) * scale,
       y: size - offsetY - (point.y - minY) * scale,
     });*/
-    const position = pixelGrid     ? (point) => ({ x: point.x, y: point.y })     : (point) => ({         x: offsetX + (point.x - minX) * scale,          y: size - offsetY - (point.y - minY) * scale,     });
+    const position = pixelGrid
+      ? (point) => ({ x: point.x, y: point.y })
+      : (point) => ({
+          x: offsetX + (point.x - minX) * scale,
+          y: size - offsetY - (point.y - minY) * scale,
+        });
 
     context.lineWidth = 2;
     lines.forEach((line) => {
@@ -116,7 +121,6 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
     });
 
     points.forEach((point) => {
-    
       if (point.style == "mini") {
         context.fillStyle = point.color || "#000000";
         context.fillRect(position(point).x, position(point).y, 1, 1);
@@ -173,13 +177,17 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
       context.strokeStyle = "#000000";
       context.stroke();
     });
-    text.forEach((t)=>{
-      context.font = "24px Arial"
-          const position = pixelGrid     ? (point) => ({ x: point.x, y: point.y })     : (point) => ({         x: offsetX + (point.x - minX) * scale,          y: size - offsetY - (point.y - minY) * scale,     });
+    text.forEach((t) => {
+      context.font = "24px Arial";
+      const position = pixelGrid
+        ? (point) => ({ x: point.x, y: point.y })
+        : (point) => ({
+            x: offsetX + (point.x - minX) * scale,
+            y: size - offsetY - (point.y - minY) * scale,
+          });
 
-      context.fillText(t.text, position(t).x, position(t).y)
-      
-    })
+      context.fillText(t.text, position(t).x, position(t).y);
+    });
     areas.forEach((area) => {
       if (!Array.isArray(area.points) || area.points.length < 3) return;
 
