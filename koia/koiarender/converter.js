@@ -39,7 +39,7 @@ export function convert(d) {
         pxheight: 8,
       },
     };
-    retval.points.push(p);
+    retval["kr-data"].points.push(p);
   }
   for (let i of d.ways) {
     var w = {
@@ -67,8 +67,10 @@ export function convert(d) {
       y: math(i.points).y,
       text: i.name,
     };
-    retval.lines.push(w);
-    retval.text.push(t);
+    retval["kr-data"]
+.lines.push(w);
+    retval["kr-data"]
+.text.push(t);
   }
   return retval;
 }
