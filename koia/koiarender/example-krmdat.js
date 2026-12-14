@@ -12,7 +12,6 @@ export var testData = {
     { ref: 8, x: 0.5, y: -1.3 },
     { ref: 9, x: 0.7, y: -1.4 },
     { ref: 10, x: 0.9, y: -1.4 },
- 
   ],
   ways: [
     {
@@ -24,13 +23,12 @@ export var testData = {
       data: [0, 1, 2, 3],
     },
     {
-      ref:11,
-      tags:{
+      ref: 11,
+      tags: {
         name: "Secondary Rd.",
-        road:"secondary",
-
+        road: "secondary",
       },
-      data:[5,6,7,8,9,10]
-    }
+      data: [5, 6, 7, 8, 9, 10],
+    },
   ],
 };
