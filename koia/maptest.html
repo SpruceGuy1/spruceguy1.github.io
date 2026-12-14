@@ -8,13 +8,13 @@
     <script>
       eruda.init();
     </script>
-    <!-- 1. Include Leaflet CSS -->
+    <!-- 1. Include Leaflet CSS
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css"
       integrity="sha256-WdbqLCPNz8wdI4pj0sgfro615mrVokisx2mybHOChVA="
       crossorigin="anonymous"
-    />
+    />-->
     <!--script type="importmap">
 {
 	"imports": {
@@ -24,12 +24,19 @@
 		"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js": "sha256-RqF/E7qF7DYVATBN4l6jjpURKgUVQGkFS9SAjMj1DD8="
 	}
 }
-</script -->
+</script 
     <script
       src="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet-global.js"
       integrity="sha256-dptkqQa8wLcbuIJF0NSi6hf3kp8/WMbPnEzgQAyzZqI="
       crossorigin="anonymous"
-    ></script>
+    ></script>-->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+     <script src="/modules/general/osmtogeojson.js"></script>
     <style>
       body {
         margin: 0;
@@ -46,18 +53,13 @@
     <div id="map"></div>
 
     <!-- 2. Include Leaflet JS and osmtogeojson -->
-    <script src="https://unpkg.com"></script>
-    <script src="https://unpkg.com"></script>
 
     <script>
+      
       // Initialize the Leaflet map
       const map = L.map("map").setView([40.7128, -74.006], 13);
 
       // Add OpenStreetMap background tiles
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors",
-      }).addTo(map);
 
       // Fetch the local project .osm file (update filename if needed)
       fetch("./data.xml")
