@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -31,61 +31,64 @@
   <!-- Map Container -->
   <div id="map"></div>
 
-  <!-- 2. Include Leaflet JS and osmtogeojson -->
-  <script src="https://unpkg.com"></script>
-  <script src="https://unpkg.com"></script>
+    <!-- 2. Include Leaflet JS and osmtogeojson -->
+    <script src="https://unpkg.com"></script>
+    <script src="https://unpkg.com"></script>
 
-  <script>
-    // Initialize the Leaflet map
-    const map = L.map('map').setView([40.7128, -74.0060], 13);
+    <script>
+      // Initialize the Leaflet map
+      const map = L.map("map").setView([40.7128, -74.006], 13);
 
-    // Add OpenStreetMap background tiles
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
+      // Add OpenStreetMap background tiles
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(map);
 
-    // Fetch the local project .osm file (update filename if needed)
-    fetch('./data.xml')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-        return response.text();
-      })
-      .then(xmlText => {
-        // Parse the raw text into an XML DOM object
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-
-        // Convert OSM XML to GeoJSON
-        const geojsonData = osmtogeojson(xmlDoc);
-
-        // Render GeoJSON on the Leaflet map
-        const osmLayer = L.geoJSON(geojsonData, {
-          style: {
-            color: '#0066ff',
-            weight: 2,
-            fillOpacity: 0.25
-          },
-          onEachFeature: function(feature, layer) {
-            if (feature.properties && Object.keys(feature.properties).length > 0) {
-              const tags = Object.entries(feature.properties)
-                .map(([key, value]) => `<b>${key}:</b> ${value}`)
-                .join('<br>');
-              layer.bindPopup(tags);
-            }
+      // Fetch the local project .osm file (update filename if needed)
+      fetch("./data.xml")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
           }
-        }).addTo(map);
+          return response.text();
+        })
+        .then((xmlText) => {
+          // Parse the raw text into an XML DOM object
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(xmlText, "text/xml");
 
-        // Zoom the map to fit the loaded OSM data
-        if (osmLayer.getBounds().isValid()) {
-          map.fitBounds(osmLayer.getBounds());
-        }
-      })
-      .catch(error => {
-        console.error('Error loading the OSM file:', error);
-      });
-  </script>
-</body>
+          // Convert OSM XML to GeoJSON
+          const geojsonData = osmtogeojson(xmlDoc);
+
+          // Render GeoJSON on the Leaflet map
+          const osmLayer = L.geoJSON(geojsonData, {
+            style: {
+              color: "#0066ff",
+              weight: 2,
+              fillOpacity: 0.25,
+            },
+            onEachFeature: function (feature, layer) {
+              if (
+                feature.properties &&
+                Object.keys(feature.properties).length > 0
+              ) {
+                const tags = Object.entries(feature.properties)
+                  .map(([key, value]) => `<b>${key}:</b> ${value}`)
+                  .join("<br>");
+                layer.bindPopup(tags);
+              }
+            },
+          }).addTo(map);
+
+          // Zoom the map to fit the loaded OSM data
+          if (osmLayer.getBounds().isValid()) {
+            map.fitBounds(osmLayer.getBounds());
+          }
+        })
+        .catch((error) => {
+          console.error("Error loading the OSM file:", error);
+        });
+    </script>
+  </body>
 </html>
