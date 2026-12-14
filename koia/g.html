@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+    <head>
+           <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+
+           <script>eruda.init()</script>
+
+    </head>
+    <body>
+        <div id="r"></div>
+        <script type="module">
+            import {Scene, render }from "./renderer.js"
+            import {convert} from "./koiarender/converter.js"
+            import {testData} from "./koiarender/example-krmdat.js"
+            render(document.getElementById("r"),convert(testData))
+        </script>
+    </body>
+</html>
