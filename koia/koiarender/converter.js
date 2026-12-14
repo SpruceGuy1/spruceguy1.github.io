@@ -63,8 +63,8 @@ export function convert(d) {
     }
     var t = {
       //x:      d.nodes.find((point) => point?.ref === i.points[]).x
-      x: math(i.points).x,
-      y: math(i.points).y,
+      x: math(i.data).x,
+      y: math(i.data).y,
       text: i.name,
     };
     retval["kr-data"].lines.push(w);
