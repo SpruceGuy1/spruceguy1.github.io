@@ -16,6 +16,20 @@ function style(a, b) {
       } else if (b.tags.road == "street") {
         retval.color = "#808080";
       }
+      break
+    case 2:
+      if(b.tags.type == "park"){
+        retval.color = "#80c080"
+      }else if (b.tags.type == "forest"){
+        retval.color = "#008000"
+      }else if (b.tags.type == "mountains"){
+        retval.color = "#404040"
+      }else if (b.tags.type == "dev"){
+        retval.color = "#d0d0d0"
+      }else if (b.tags.type == "water"){
+        retval.color = "#0080ff"
+      }
+
   }
   return retval;
 }
