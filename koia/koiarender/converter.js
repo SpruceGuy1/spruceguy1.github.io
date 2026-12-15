@@ -134,29 +134,29 @@ export function convert(d) {
       });
     }
   }
-const areas = [];
+  const areas = [];
 
-for (const area of Array.isArray(d.areas) ? d.areas : []) {
-  if (!Array.isArray(area?.data) || area.data.length < 3) continue;
+  for (const area of Array.isArray(d.areas) ? d.areas : []) {
+    if (!Array.isArray(area?.data) || area.data.length < 3) continue;
 
-  // Require at least three distinct node references.
-  if (new Set(area.data).size < 3) continue;
+    // Require at least three distinct node references.
+    if (new Set(area.data).size < 3) continue;
 
-  const nodes = area.data.map((ref) => nodesByRef.get(ref));
-  if (
-    nodes.some(
-      (node) => !node || !Number.isFinite(node.x) || !Number.isFinite(node.y),
-    )
-  ) {
-    continue;
+    const nodes = area.data.map((ref) => nodesByRef.get(ref));
+    if (
+      nodes.some(
+        (node) => !node || !Number.isFinite(node.x) || !Number.isFinite(node.y),
+      )
+    ) {
+      continue;
+    }
+
+    areas.push({
+      ref: area.ref,
+      color: area.color || (area.tags && style(2, area).color) || "#808080",
+      points: [...area.data],
+    });
   }
-
-  areas.push({
-    ref: area.ref,
-    color: area.color || (area.tags && style(2, area).color) || "#808080",
-    points: [...area.data],
-  });
-}
   return {
     "kr-type": "2d-color",
     "kr-data": { points, lines, areas: [], text },
