@@ -79,7 +79,7 @@ export var allPossible = {
         name: "Motorway",
         road: "motorway",
       },
-      data: [10, 11, 12, 13, 14],
+      data: [10, 10, 10, 11, 12, 13, 14],
     },
     {
       ref: 26,
