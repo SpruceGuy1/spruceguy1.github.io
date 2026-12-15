@@ -150,19 +150,19 @@ export function convert(d) {
     ) {
       continue;
     }
-if (area.tags?.name) {
-  const xs = nodes.map((node) => node.x);
-  const ys = nodes.map((node) => node.y);
+    if (area.tags?.name) {
+      const xs = nodes.map((node) => node.x);
+      const ys = nodes.map((node) => node.y);
 
-  text.push({
-    x: (Math.min(...xs) + Math.max(...xs)) / 2,
-    y: (Math.min(...ys) + Math.max(...ys)) / 2,
-    text: area.tags.name,
-    align: "center",
-    baseline: "middle",
-    color: "#000000",
-  });
-}
+      text.push({
+        x: (Math.min(...xs) + Math.max(...xs)) / 2,
+        y: (Math.min(...ys) + Math.max(...ys)) / 2,
+        text: area.tags.name,
+        align: "center",
+        baseline: "middle",
+        color: "#000000",
+      });
+    }
     areas.push({
       ref: area.ref,
       color: area.color || (area.tags && style(2, area).color) || "#808080",

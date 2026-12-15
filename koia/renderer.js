@@ -118,100 +118,101 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
       context.fillStyle = area.color || "#000000";
       context.fill();
     });
-  
-  context.lineWidth = 2;
-  lines.forEach((line) => {
-    if (!Array.isArray(line.points) || line.points.length < 2) return;
-    const first = getPointByRef(line.points[0]);
-    if (!first || !Number.isFinite(first.x) || !Number.isFinite(first.y))
-      return;
 
-    context.beginPath();
-    const start = position(first);
-    context.moveTo(start.x, start.y);
-    line.points.slice(1).forEach((index) => {
-      const point = getPointByRef(index);
-      if (point && Number.isFinite(point.x) && Number.isFinite(point.y)) {
-        const next = position(point);
-        context.lineTo(next.x, next.y);
-      }
-    });
-    context.strokeStyle = line.color || "#000000";
-    context.stroke();
-  });
+    context.lineWidth = 2;
+    lines.forEach((line) => {
+      if (!Array.isArray(line.points) || line.points.length < 2) return;
+      const first = getPointByRef(line.points[0]);
+      if (!first || !Number.isFinite(first.x) || !Number.isFinite(first.y))
+        return;
 
-  points.forEach((point) => {
-    if (point.style == "mini") {
-      context.fillStyle = point.color || "#000000";
-      context.fillRect(position(point).x, position(point).y, 1, 1);
-      return;
-    }
-    if (point.style == "invis") {
-      return;
-    }
-    if (point.oval) {
       context.beginPath();
-      context.fillStyle = point.oval.color;
-      context.ellipse(
-        position(point).x,
-        position(point).y,
-        point.oval.pxwidth,
-        point.oval.pxheight,
-        0,
-        0,
-        Math.PI * 2,
-      );
-      context.fill();
-      return;
-    }
+      const start = position(first);
+      context.moveTo(start.x, start.y);
+      line.points.slice(1).forEach((index) => {
+        const point = getPointByRef(index);
+        if (point && Number.isFinite(point.x) && Number.isFinite(point.y)) {
+          const next = position(point);
+          context.lineTo(next.x, next.y);
+        }
+      });
+      context.strokeStyle = line.color || "#000000";
+      context.stroke();
+    });
 
-    if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) return;
-    const next = position(point);
-    if (typeof point.image?.src === "string" && point.image.src) {
-      const image = new Image();
-      image.onload = () => {
-        const width =
-          Number.isFinite(point.image.width) && point.image.width > 0
-            ? point.image.width
-            : image.naturalWidth;
-        const height =
-          Number.isFinite(point.image.height) && point.image.height > 0
-            ? point.image.height
-            : image.naturalHeight;
-        context.drawImage(
-          image,
-          next.x - width / 2,
-          next.y - height / 2,
-          width,
-          height,
+    points.forEach((point) => {
+      if (point.style == "mini") {
+        context.fillStyle = point.color || "#000000";
+        context.fillRect(position(point).x, position(point).y, 1, 1);
+        return;
+      }
+      if (point.style == "invis") {
+        return;
+      }
+      if (point.oval) {
+        context.beginPath();
+        context.fillStyle = point.oval.color;
+        context.ellipse(
+          position(point).x,
+          position(point).y,
+          point.oval.pxwidth,
+          point.oval.pxheight,
+          0,
+          0,
+          Math.PI * 2,
         );
-      };
-      image.src = point.image.src;
-      return;
-    }
+        context.fill();
+        return;
+      }
 
-    context.beginPath();
-    context.arc(next.x, next.y, 6, 0, Math.PI * 2);
-    context.fillStyle = point.color || "#000000";
-    context.fill();
-    context.strokeStyle = "#000000";
-    context.stroke();
-  });
-  text.forEach((t) => {
-    context.font = "24px Arial";
-    const position = pixelGrid
-      ? (point) => ({ x: point.x, y: point.y })
-      : (point) => ({
-          x: offsetX + (point.x - minX) * scale,
-          y: size - offsetY - (point.y - minY) * scale,
-        });
+      if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) return;
+      const next = position(point);
+      if (typeof point.image?.src === "string" && point.image.src) {
+        const image = new Image();
+        image.onload = () => {
+          const width =
+            Number.isFinite(point.image.width) && point.image.width > 0
+              ? point.image.width
+              : image.naturalWidth;
+          const height =
+            Number.isFinite(point.image.height) && point.image.height > 0
+              ? point.image.height
+              : image.naturalHeight;
+          context.drawImage(
+            image,
+            next.x - width / 2,
+            next.y - height / 2,
+            width,
+            height,
+          );
+        };
+        image.src = point.image.src;
+        return;
+      }
 
-context.save();
-if (t.align) context.textAlign = t.align;
-if (t.baseline) context.textBaseline = t.baseline;
-if (t.color) context.fillStyle = t.color;
-context.fillText(t.text, position(t).x, position(t).y);
-context.restore();  });
+      context.beginPath();
+      context.arc(next.x, next.y, 6, 0, Math.PI * 2);
+      context.fillStyle = point.color || "#000000";
+      context.fill();
+      context.strokeStyle = "#000000";
+      context.stroke();
+    });
+    text.forEach((t) => {
+      context.font = "24px Arial";
+      const position = pixelGrid
+        ? (point) => ({ x: point.x, y: point.y })
+        : (point) => ({
+            x: offsetX + (point.x - minX) * scale,
+            y: size - offsetY - (point.y - minY) * scale,
+          });
+
+      context.save();
+      if (t.align) context.textAlign = t.align;
+      if (t.baseline) context.textBaseline = t.baseline;
+      if (t.color) context.fillStyle = t.color;
+      context.fillText(t.text, position(t).x, position(t).y);
+      context.restore();
+    });
   }
   el.replaceChildren(canvas);
   return canvas;
