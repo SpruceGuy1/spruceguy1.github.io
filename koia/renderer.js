@@ -98,7 +98,27 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
           x: offsetX + (point.x - minX) * scale,
           y: size - offsetY - (point.y - minY) * scale,
         });
+areas.forEach((area) => {
+      if (!Array.isArray(area.points) || area.points.length < 3) return;
 
+      const start = getPointByRef(area.points[0]);
+      if (!start || !Number.isFinite(start.x) || !Number.isFinite(start.y))
+        return;
+
+      context.beginPath();
+      context.moveTo(position(start).x, position(start).y);
+      area.points.slice(1).forEach((index) => {
+        const point = getPointByRef(index);
+        if (point && Number.isFinite(point.x) && Number.isFinite(point.y)) {
+          const next = position(point);
+          context.lineTo(next.x, next.y);
+        }
+      });
+      context.closePath();
+      context.fillStyle = area.color || "#000000";
+      context.fill();
+    });
+  }
     context.lineWidth = 2;
     lines.forEach((line) => {
       if (!Array.isArray(line.points) || line.points.length < 2) return;
@@ -188,27 +208,7 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
 
       context.fillText(t.text, position(t).x, position(t).y);
     });
-    areas.forEach((area) => {
-      if (!Array.isArray(area.points) || area.points.length < 3) return;
-
-      const start = getPointByRef(area.points[0]);
-      if (!start || !Number.isFinite(start.x) || !Number.isFinite(start.y))
-        return;
-
-      context.beginPath();
-      context.moveTo(position(start).x, position(start).y);
-      area.points.slice(1).forEach((index) => {
-        const point = getPointByRef(index);
-        if (point && Number.isFinite(point.x) && Number.isFinite(point.y)) {
-          const next = position(point);
-          context.lineTo(next.x, next.y);
-        }
-      });
-      context.closePath();
-      context.fillStyle = area.color || "#000000";
-      context.fill();
-    });
-  }
+    
 
   el.replaceChildren(canvas);
   return canvas;
