@@ -59,7 +59,7 @@ export var allPossible = {
     { ref: 10, x: 2, y: 0 },
     { ref: 11, x: 2, y: 1 },
     { ref: 12, x: 2, y: 2 },
-    { ref: 13, x: 2, y: 3 },
+    { ref: 13, x: 1.5, y: 3 },
     { ref: 14, x: 2, y: 4 },
     { ref: 15, x: 3, y: 0 },
     { ref: 16, x: 3, y: 1 },
