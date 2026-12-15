@@ -34,11 +34,11 @@ export var testData = {
   areas: [
     {
       ref: 12,
-      tags:{
+      tags: {
         type: "park",
-        name: "Test Park"
+        name: "Test Park",
       },
-      data: [2, 3, 5, 6]
-    }
-  ]
+      data: [2, 3, 5, 6],
+    },
+  ],
 };
