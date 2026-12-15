@@ -118,7 +118,7 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
       context.fillStyle = area.color || "#000000";
       context.fill();
     });
-  }
+  
   context.lineWidth = 2;
   lines.forEach((line) => {
     if (!Array.isArray(line.points) || line.points.length < 2) return;
@@ -206,9 +206,13 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
           y: size - offsetY - (point.y - minY) * scale,
         });
 
-    context.fillText(t.text, position(t).x, position(t).y);
-  });
-
+context.save();
+if (t.align) context.textAlign = t.align;
+if (t.baseline) context.textBaseline = t.baseline;
+if (t.color) context.fillStyle = t.color;
+context.fillText(t.text, position(t).x, position(t).y);
+context.restore();  });
+  }
   el.replaceChildren(canvas);
   return canvas;
 }
