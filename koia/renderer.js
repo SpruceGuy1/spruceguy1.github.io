@@ -128,6 +128,8 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
 
       context.beginPath();
       const start = position(first);
+            context.setLineDash(line.dash || []);
+
       context.moveTo(start.x, start.y);
       line.points.slice(1).forEach((index) => {
         const point = getPointByRef(index);
@@ -137,7 +139,6 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
         }
       });
       context.strokeStyle = line.color || "#000000";
-      context.setLineDash(line.dash || []);
       context.stroke();
     });
 
