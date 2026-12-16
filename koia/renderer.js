@@ -137,6 +137,7 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
         }
       });
       context.strokeStyle = line.color || "#000000";
+      context.setLineDash(line.dash || []);
       context.stroke();
     });
 

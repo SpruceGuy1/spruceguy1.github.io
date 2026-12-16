@@ -149,3 +149,76 @@ export var allPossible = {
     },
   ],
 };
+export var newfeatures = {
+  "kr-type": "map",
+  style: "standard",
+  nodes: [
+    { ref: 0, x: 0, y: 0 },
+    { ref: 1, x: 0, y: 1 },
+    { ref: 2, x: 0, y: 2},
+    { ref: 3, x: 0, y: 3 },
+    { ref: 4, x: 0.1, y: 4 },
+    { ref: 5, x: 0.1, y: 5},
+    { ref: 6, x: 0.1, y: 6 },
+    { ref: 7, x: 0.2, y: 7 },
+    { ref: 8, x: 0.2, y: 8 },
+    { ref: 9, x: 0.3, y: 9 },
+    { ref: 10, x: 0.3, y: 10 },
+    { ref: 11, x: 0.3, y: 11 },
+    { ref: 12, x: 0.4, y: 12 },
+    { ref: 13, x: 0.4, y: 13 },
+    { ref: 14, x: 0.4, y: 14 },
+    { ref: 15, x: 0.4, y: 15 },
+
+    {ref:16, x: 3.3, y: 10},
+    {ref: 17, x: 10.3, y:10},
+    {ref: 18, x: 10.3, y: 3},
+    {ref: 19, x: 3.3, y: 3},
+    {ref: 20, x: 3.4, y: 4},
+    {ref: 21, x: 3.6, y: 5},
+    {ref: 22, x: 3.9, y: 6, tags:{type:"ferry"}},
+    {ref: 23, x: 4.3, y: 7},
+    {ref: 24, x: 3.8, y: 8},
+{ref: 25, x: 3.5, y: 9},
+{ref:29, x:10.3, y: 5.4, tags:{type:"ferry"}}
+
+  ],
+  ways: [
+    {
+      ref: 16,
+      tags: {
+        name: "Motorway",
+        road: "motorway",
+      },
+      data: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    },
+    {
+      ref:28,
+      tags:{
+        name: "Ferry Road",
+        road:"primary",
+
+      },
+      data:[6,22]
+    },
+    {
+      ref:30,
+      tags: {
+        name: "Cross-Sea Ferry",
+        road: "ferry",
+
+      },
+      data:[22,29]
+    }
+  ],
+  areas: [
+    {
+      ref: 26,
+      tags: {
+        type:"water",
+        name: "The Great Sea"
+      },
+      data:[17, 18, 19, 20, 21, 22, 23, 24, 25]
+    }
+  ]
+}

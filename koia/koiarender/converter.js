@@ -9,7 +9,17 @@ function style(a, b) {
         retval.image = "/images/koia/burger.png";
       } else if (b?.tags?.type == "city-center" || b?.tags?.type == "towers") {
         retval.image = "/images/koia/city-center.png";
-      }
+      } else if (b?.tags?.type == "railway") {
+        retval.image = "/images/koia/train-station.png";
+      } else if (b?.tags?.type == "hospital") {
+        retval.image = "/images/koia/hospital.png";
+      } else if (b?.tags?.type == "school") {
+        retval.image = "/images/koia/school.png";
+      } else if (b?.tags?.type == "airport") {
+        retval.image = "/images/koia/airport.png";
+      } else if (b?.tags?.type == "ferry") {
+        retval.image = "/images/koia/ferry.png";
+      } 
       break;
     case 1:
       if (b.tags.road == "motorway") {
@@ -22,7 +32,16 @@ function style(a, b) {
         retval.color = "#ffff00";
       } else if (b.tags.road == "street") {
         retval.color = "#808080";
-      }
+      } else if (b.tags.road == "footpath") {
+        retval.color = "#8000ff";
+      } else if (b.tags.road == "railway") {
+retval.dash = [4,4]
+      } else if(b.tags.road=="ferry"){
+        retval.color = "#4080ff";
+        retval.dash = [3, 5]
+      } 
+
+
       break;
     case 2:
       if (b.tags.type == "park") {
