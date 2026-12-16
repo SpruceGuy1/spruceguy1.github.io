@@ -1,3 +1,4 @@
-j=90
+j=90+"                             "
 hi=input(j)
-j=
+print
+j=input(hi)
