@@ -35,10 +35,10 @@ function style(a, b) {
       } else if (b.tags.road == "footpath") {
         retval.color = "#8000ff";
       } else if (b.tags.road == "railway") {
-        retval.dash = [.4, .4];
+        retval.dash = [0.4, 0.4];
       } else if (b.tags.road == "ferry") {
         retval.color = "#4080ff";
-        retval.dash = [.3, .5];
+        retval.dash = [0.3, 0.5];
       }
 
       break;
