@@ -50,7 +50,7 @@ export var allPossible = {
     { ref: 1, x: 0, y: 1 },
     { ref: 2, x: 0, y: 2 },
     { ref: 3, x: 0, y: 3 },
-    { ref: 4, x: 0, y: 4, tags: {type: "city-center"}},
+    { ref: 4, x: 0, y: 4, tags: { type: "city-center" } },
     { ref: 5, x: 1, y: 0 },
     { ref: 6, x: 1, y: 1 },
     { ref: 7, x: 1, y: 2 },
