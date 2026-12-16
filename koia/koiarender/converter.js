@@ -5,7 +5,7 @@ function style(a, b) {
   };
   switch (a) {
     case 0:
-      if (b.tags.type == "restaurant") {
+      if (b?.tags?.type == "restaurant") {
         retval.image = "/images/koia/burger.png";
       }
     case 1:

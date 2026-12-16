@@ -1,4 +1,5 @@
 j=90+"                             "
+while 1==1:
 hi=input(j)
-print
+print()
 j=input(hi)
