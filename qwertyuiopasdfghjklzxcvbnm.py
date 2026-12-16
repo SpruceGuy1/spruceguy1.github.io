@@ -1,5 +1,5 @@
-j=90+"                             "
+j="90                             "
 while 1==1:
-hi=input(j)
-print()
-j=input(hi)
+    hi=input(j         )
+    print()
+    j=input(hi+".      "            )
