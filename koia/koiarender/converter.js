@@ -7,7 +7,7 @@ function style(a, b) {
     case 0:
       if (b?.tags?.type == "restaurant") {
         retval.image = "/images/koia/burger.png";
-      }else if (b?.tags?.type == "city-center" || b?.tags?.type == "towers"){
+      } else if (b?.tags?.type == "city-center" || b?.tags?.type == "towers") {
         retval.image = "/images/koia/city-center.png";
       }
       break;
