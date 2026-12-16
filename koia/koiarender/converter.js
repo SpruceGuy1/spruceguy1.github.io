@@ -8,6 +8,7 @@ function style(a, b) {
       if (b?.tags?.type == "restaurant") {
         retval.image = "/images/koia/burger.png";
       }
+      break
     case 1:
       if (b.tags.road == "motorway") {
         retval.color = "#0000ff";
