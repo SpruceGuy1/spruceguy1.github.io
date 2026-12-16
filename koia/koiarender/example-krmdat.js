@@ -170,7 +170,7 @@ export var newfeatures = {
     { ref: 14, x: 0.4, y: 14 },
     { ref: 15, x: 0.4, y: 15 },
 
-    { ref: 16, x: 3.3, y: 10 },
+    { ref: 31, x: 3.3, y: 10 },
     { ref: 17, x: 10.3, y: 10 },
     { ref: 18, x: 10.3, y: 3 },
     { ref: 19, x: 3.3, y: 3 },
@@ -215,7 +215,7 @@ export var newfeatures = {
         type: "water",
         name: "The Great Sea",
       },
-      data: [17, 18, 19, 20, 21, 22, 23, 24, 25],
+      data: [31, 17, 18, 19, 20, 21, 22, 23, 24, 25],
     },
   ],
 };
