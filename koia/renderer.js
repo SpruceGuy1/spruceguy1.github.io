@@ -128,7 +128,7 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
 
       context.beginPath();
       const start = position(first);
-            context.setLineDash(line.dash || []);
+      context.setLineDash(line.dash || []);
 
       context.moveTo(start.x, start.y);
       line.points.slice(1).forEach((index) => {
