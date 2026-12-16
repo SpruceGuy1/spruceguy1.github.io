@@ -4,6 +4,10 @@ function style(a, b) {
     color: undefined,
   };
   switch (a) {
+    case 0:
+      if(b.tags.type == "restaurant"){
+        retval.image = "/images/koia/burger.png"
+      }
     case 1:
       if (b.tags.road == "motorway") {
         retval.color = "#0000ff";
@@ -95,11 +99,16 @@ export function convert(d) {
     ref: node.ref,
     x: node.x,
     y: node.y,
-    oval: {
-      color: node.color || "#000000",
+    oval: style(0,node).isOval ? {
+      color: style(0,node).color || node.color || "#000000",
       pxwidth: 8,
       pxheight: 8,
-    },
+    } : undefined,
+    image: style(0,node).isOval ? undefined : {
+      src:style(0,node).image,
+      height:16,
+      width:16
+    }
   }));
 
   const nodesByRef = new Map(points.map((point) => [point.ref, point]));
