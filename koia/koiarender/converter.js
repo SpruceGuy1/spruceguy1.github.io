@@ -35,10 +35,10 @@ function style(a, b) {
       } else if (b.tags.road == "footpath") {
         retval.color = "#8000ff";
       } else if (b.tags.road == "railway") {
-        retval.dash = [0.4, 0.4];
+        retval.dash = [4, 4];
       } else if (b.tags.road == "ferry") {
         retval.color = "#4080ff";
-        retval.dash = [0.3, 0.5];
+        retval.dash = [3, 5];
       }
 
       break;
@@ -156,6 +156,7 @@ export function convert(d) {
       ref: way.ref,
       color: way.color || (way.tags && style(1, way).color) || "#000000",
       points: way.data,
+      dash: way.tags?.dash || []
     });
 
     if (way.tags?.name) {

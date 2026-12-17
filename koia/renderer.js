@@ -140,6 +140,7 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
       });
       context.strokeStyle = line.color || "#000000";
       context.stroke();
+      context.setLineDash([]); // Reset line dash to solid for subsequent lines
     });
 
     points.forEach((point) => {
