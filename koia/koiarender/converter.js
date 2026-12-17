@@ -156,7 +156,7 @@ export function convert(d) {
       ref: way.ref,
       color: way.color || (way.tags && style(1, way).color) || "#000000",
       points: way.data,
-      dash: style(1,way).dash || way.dash || [],
+      dash: style(1, way).dash || way.dash || [],
     });
 
     if (way.tags?.name) {
