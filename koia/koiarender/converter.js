@@ -37,7 +37,7 @@ function style(a, b) {
       } else if (b.tags.road == "railway") {
         retval.dash = [4, 4];
       } else if (b.tags.road == "ferry") {
-        retval.color = "#4080ff";
+        retval.color = "#204080";
         retval.dash = [3, 5];
       }
 
