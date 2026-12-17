@@ -28,8 +28,7 @@ export class Scene {
     return scene;
   }
 }
-function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
-  if (!el) {
+function render(el, json, { pixelGrid = false, pgs = 4, zoom = 1 } = {}) {  if (!el) {
     throw new TypeError("A container element is required");
   }
 
@@ -92,12 +91,19 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
       x: offsetX + (point.x - minX) * scale,
       y: size - offsetY - (point.y - minY) * scale,
     });*/
-    const position = pixelGrid
-      ? (point) => ({ x: point.x, y: point.y })
-      : (point) => ({
-          x: offsetX + (point.x - minX) * scale,
-          y: size - offsetY - (point.y - minY) * scale,
-        });
+const mapZoom = Number.isFinite(zoom) && zoom > 0 ? zoom : 1;
+
+const position = pixelGrid
+  ? (point) => ({ x: point.x, y: point.y })
+  : (point) => {
+      const x = offsetX + (point.x - minX) * scale;
+      const y = size - offsetY - (point.y - minY) * scale;
+
+      return {
+        x: size / 2 + (x - size / 2) * mapZoom,
+        y: size / 2 + (y - size / 2) * mapZoom,
+      };
+    };    
     areas.forEach((area) => {
       if (!Array.isArray(area.points) || area.points.length < 3) return;
 
@@ -202,12 +208,12 @@ function render(el, json, { pixelGrid = false, pgs = 4 } = {}) {
     });
     text.forEach((t) => {
       context.font = "24px Arial";
-      const position = pixelGrid
+     /* const position = pixelGrid
         ? (point) => ({ x: point.x, y: point.y })
         : (point) => ({
             x: offsetX + (point.x - minX) * scale,
             y: size - offsetY - (point.y - minY) * scale,
-          });
+          });*/
 
       context.save();
       if (t.align) context.textAlign = t.align;
