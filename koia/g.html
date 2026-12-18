@@ -61,13 +61,7 @@
         drawMap();
       });
       function drawMap() {
-        render(
-          document.getElementById("r"),
-          convert(d),
-          cox,
-          coy,
-          { zoom },
-        );
+        render(document.getElementById("r"), convert(d), cox, coy, { zoom });
       }
 
       document.getElementById("zoom-in").addEventListener("click", () => {
