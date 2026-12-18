@@ -228,8 +228,8 @@ export var nyc = {
     { ref: 3, x: -0.5, y: 0.2 }, // 61st Street-Columbus Avenue
     { ref: 4, x: -0.2, y: 0.2 }, // Broadway-61st Street
     { ref: 6, x: 0, y: 0.4 }, // CPW-62nd Street
-    { ref: 7, x: -0.1, y: -0.2}, // Broadway-60th Street
-    { ref: 8, x: -0.1, y: -0.3} // Coulumbus Circle-Broadway (North)
+    { ref: 7, x: -0.1, y: -0.2 }, // Broadway-60th Street
+    { ref: 8, x: -0.1, y: -0.3 }, // Coulumbus Circle-Broadway (North)
   ],
   ways: [
     {
@@ -244,13 +244,13 @@ export var nyc = {
     },
     {
       ref: 9,
-      tags:{ name:"Broadway", road: "primary"},
-      data:[4,7,8]
+      tags: { name: "Broadway", road: "primary" },
+      data: [4, 7, 8],
     },
     {
-      ref:10,
-      tags:{name:"Columbus Circle", road: "primary"},
-      data:[0,8]
-    }
+      ref: 10,
+      tags: { name: "Columbus Circle", road: "primary" },
+      data: [0, 8],
+    },
   ],
 };

@@ -90,8 +90,8 @@ function render(
     const maxY = Math.max(...coordinates.map((point) => point.y));
     const range = Math.max(maxX - minX, maxY - minY, 1);
     const scale = (size - padding * 2) / range;
-    const offsetX = (size - (maxX - minX) * scale) / 2
-    const offsetY = (size - (maxY - minY) * scale) / 2
+    const offsetX = (size - (maxX - minX) * scale) / 2;
+    const offsetY = (size - (maxY - minY) * scale) / 2;
     /*const position = (point) => ({
       x: offsetX + (point.x - minX) * scale,
       y: size - offsetY - (point.y - minY) * scale,
@@ -106,7 +106,7 @@ function render(
 
           return {
             x: size / 2 + (x - size / 2) * mapZoom + cox,
-            y: size / 2 + (y - size / 2) *  + coy,
+            y: size / 2 + (y - size / 2) * +coy,
           };
         };
     areas.forEach((area) => {
