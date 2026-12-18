@@ -106,7 +106,7 @@ function render(
 
           return {
             x: size / 2 + (x - size / 2) * mapZoom + cox,
-            y: size / 2 + (y - size / 2) * +coy,
+            y: size / 2 + (y - size / 2) * mapZoom + coy,
           };
         };
     areas.forEach((area) => {
