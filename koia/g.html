@@ -45,11 +45,11 @@
       let cox = 0;
       let coy = 0;
       $("#pan-left").on("click", () => {
-        cox -= 1;
+        cox ++;
         drawMap();
       });
       $("#pan-right").on("click", () => {
-        cox += 1;
+        cox --;
         drawMap();
       });
       $("#pan-up").on("click", () => {
