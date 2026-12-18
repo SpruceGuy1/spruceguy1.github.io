@@ -225,12 +225,20 @@ export var nyc = {
   nodes: [
     { ref: 0, x: 0, y: 0 }, // Columbus Circle-CPW
     { ref: 1, x: 0, y: 0.2 }, // 61st Street-CPW
+    { ref: 3, x: -0.5, y: 0.2},// 61st Street-Columbus Avenue
+    {ref:4, x:-0.2, y:0.2}, // Broadway-61st Street
+    {ref:6, x:0, y:0.4} // CPW-62nd Street
   ],
   ways: [
     {
       ref: 2,
       tags: { name: "Central Park West", road: "secondary" },
-      data: [0, 1],
+      data: [0, 1, 6],
     },
+    {
+      ref:5,
+      tags:{ name:"West 61st Street", road: "residential"},
+      data: [4,3,1]
+    }
   ],
 };
