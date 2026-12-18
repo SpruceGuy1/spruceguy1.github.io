@@ -28,7 +28,7 @@ export class Scene {
     return scene;
   }
 }
-function render(el, json, { pixelGrid = false, pgs = 4, zoom = 1 } = {}) {
+function render(el, json, { pixelGrid = false, pgs = 4, zoom = 1, cox = 0, coy = 0 } = {}) {
   if (!el) {
     throw new TypeError("A container element is required");
   }
@@ -86,8 +86,8 @@ function render(el, json, { pixelGrid = false, pgs = 4, zoom = 1 } = {}) {
     const maxY = Math.max(...coordinates.map((point) => point.y));
     const range = Math.max(maxX - minX, maxY - minY, 1);
     const scale = (size - padding * 2) / range;
-    const offsetX = (size - (maxX - minX) * scale) / 2;
-    const offsetY = (size - (maxY - minY) * scale) / 2;
+    const offsetX = (size - (maxX - minX) * scale) / 2 + cox;
+    const offsetY = (size - (maxY - minY) * scale) / 2 + coy;
     /*const position = (point) => ({
       x: offsetX + (point.x - minX) * scale,
       y: size - offsetY - (point.y - minY) * scale,

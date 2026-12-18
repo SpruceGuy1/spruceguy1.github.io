@@ -219,3 +219,14 @@ export var newfeatures = {
     },
   ],
 };
+export var nyc = {
+  "kr-type": "map",
+  style: "standard",
+  nodes:[
+    {ref:0,x:0,y:0}, // Columbus Circle-CPW
+    {ref:1,x:0,y:0.2}, // 61st Street-CPW
+  ],
+  ways:[
+    {ref:2, tags:{name:"Central Park West", road:"secondary"}, data:[0,1]}
+  ]
+}
