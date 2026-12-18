@@ -105,8 +105,8 @@ function render(
           const y = size - offsetY - (point.y - minY + coy) * scale;
 
           return {
-            x: size / 2 + (x - size / 2 ) * mapZoom ,
-            y: size / 2 + (y - size / 2 ) * mapZoom ,
+            x: size / 2 + (x - size / 2) * mapZoom,
+            y: size / 2 + (y - size / 2) * mapZoom,
           };
         };
     areas.forEach((area) => {
