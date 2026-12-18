@@ -101,12 +101,12 @@ function render(
     const position = pixelGrid
       ? (point) => ({ x: point.x, y: point.y })
       : (point) => {
-          const x = offsetX + (point.x - minX) * scale;
-          const y = size - offsetY - (point.y - minY) * scale;
+          const x = offsetX + (point.x - minX + cox) * scale;
+          const y = size - offsetY - (point.y - minY + coy) * scale;
 
           return {
-            x: size / 2 + (x - size / 2) * mapZoom + cox,
-            y: size / 2 + (y - size / 2) * mapZoom + coy,
+            x: size / 2 + (x - size / 2 ) * mapZoom ,
+            y: size / 2 + (y - size / 2 ) * mapZoom ,
           };
         };
     areas.forEach((area) => {
