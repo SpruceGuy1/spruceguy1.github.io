@@ -53,8 +53,8 @@ function style(a, b) {
         retval.color = "#d0d0d0";
       } else if (b.tags.type == "water") {
         retval.color = "#0080ff";
-      } else if (b.tags.type == "farmland"){
-        retval.color = "#ffff00"
+      } else if (b.tags.type == "farmland") {
+        retval.color = "#ffff00";
       }
   }
   return retval;
