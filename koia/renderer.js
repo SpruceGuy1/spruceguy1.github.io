@@ -31,7 +31,9 @@ export class Scene {
 function render(
   el,
   json,
-  { pixelGrid = false, pgs = 4, zoom = 1, cox = 0, coy = 0 } = {},
+  cox = 0,
+  coy = 0,
+  { pixelGrid = false, pgs = 4, zoom = 1 } = {},
 ) {
   if (!el) {
     throw new TypeError("A container element is required");
