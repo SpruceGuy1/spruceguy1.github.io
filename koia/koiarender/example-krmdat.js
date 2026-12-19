@@ -237,8 +237,8 @@ export var nyc = {
     { ref: 18, x: 1.4, y: 10 }, //Duke Ellington Circle-W 110 St
     { ref: 19, x: 0.1, y: 10 }, //Frederick Douglass Circle-110 St (East)
     { ref: 20, x: 0, y: 9.9 }, //Frederick Douglass Circle-CPW
-    {ref:21, x:-0.5, y:0.4}, // Columbus Ave-62nd St.
-    {ref:23, x:-0.25, y:0.4}, // Broadway-62 St.
+    { ref: 21, x: -0.5, y: 0.4 }, // Columbus Ave-62nd St.
+    { ref: 23, x: -0.25, y: 0.4 }, // Broadway-62 St.
   ],
   ways: [
     {
@@ -272,10 +272,10 @@ export var nyc = {
       data: [7, 11],
     },
     {
-      ref:22,
-      tags:{name:"W 62 St.", road: "residential"},
-      data:[21,23,6]
-    }
+      ref: 22,
+      tags: { name: "W 62 St.", road: "residential" },
+      data: [21, 23, 6],
+    },
   ],
   areas: [
     {
