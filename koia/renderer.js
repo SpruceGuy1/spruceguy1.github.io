@@ -214,6 +214,7 @@ function render(
       context.stroke();
     });
     text.forEach((t) => {
+      if(!(zoom <t.minZoom )&& !(zoom >t.maxZoom)){
       context.font = "24px Arial";
       /* const position = pixelGrid
         ? (point) => ({ x: point.x, y: point.y })
@@ -228,6 +229,7 @@ function render(
       if (t.color) context.fillStyle = t.color;
       context.fillText(t.text, position(t).x, position(t).y);
       context.restore();
+      }
     });
   }
   el.replaceChildren(canvas);

@@ -229,10 +229,17 @@ export var nyc = {
     { ref: 4, x: -0.2, y: 0.2 }, // Broadway-61st Street
     { ref: 6, x: 0, y: 0.4 }, // CPW-62nd Street
     { ref: 7, x: -0.1, y: 0 }, // Broadway-60th Street
-    { ref: 8, x: -0.1, y: -0.1 }, // Coulumbus Circle-Broadway (North)
+    { ref: 8, x: -0.1, y: -0.1 }, // Columbus Circle-Broadway (North)
+    { ref:11, x:-0.5, y: 0}, // 60th-Columbus Ave
+    { ref:15, x:0.1, y: -0.2}, // CPS-Columbus Circle
+    { ref:16, x:1.5, y:-0.2}, // Grand Army Plaza
+    { ref:17,x:1.5, y:9.9}, // Duke Ellington Circle-5th Ave (South)
+    { ref:18, x:1.4, y:10}, //Duke Ellington Circle-W 110 St
+    { ref:19, x:0.1, y:10}, //Frederick Douglass Circle-110 St (East)
+    { ref:20, x:0, y:9.9}, //Frederick Douglass Circle-CPW
   ],
   ways: [
-    {
+    { 
       ref: 2,
       tags: { name: "Central Park West", road: "secondary" },
       data: [0, 1, 6],
@@ -252,5 +259,24 @@ export var nyc = {
       tags: { name: "Columbus Circle", road: "primary" },
       data: [0, 8],
     },
+    {
+      ref:12,
+      tags:{name:"Columbus Ave", road: "tertiary"},
+      data:[3,11]
+    },
+    {
+      ref:13,
+      tags:{name:"W 60 St.", road: "residential"},
+      data:[7,11]
+    }
   ],
+  areas: [
+    {
+      ref:14,
+      tags:{name:"Central Park", type:"park"},
+      data:[
+        6,1,0,15,16,17,18,19,20
+      ]
+    }
+  ]
 };
