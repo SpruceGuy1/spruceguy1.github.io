@@ -142,7 +142,7 @@ export function convert(d, invis) {
           height: 16,
           width: 16,
         },
-    style: invis ? "invis" : undefined,
+    style: (invis && !style(0,node,invis).image) ? "invis" : undefined,
   }));
 
   const nodesByRef = new Map(points.map((point) => [point.ref, point]));
