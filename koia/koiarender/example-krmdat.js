@@ -265,7 +265,6 @@ export var nyc = {
     {ref:59, x:-1, y:0.8}, // 64th-Amsterdam
     {ref:60, x:-0.5, y:1}, // 65th-Amsterdam
     //{ref:54, x:-0.5, y:0.8}, // 64th-Columbus
-
   ],
   ways: [
     {
@@ -343,9 +342,9 @@ export var nyc = {
       data: [44, 45, 46, 47, 48, 59, 60],
     },
     {
-      ref:50,
-      tags:{name:"W 59 St.", road:"tertiary"},
-      data:[36,44,51]
+      ref: 50,
+      tags: { name: "W 59 St.", road: "tertiary" },
+      data: [36, 44, 51],
     },
     {
       ref:57,
