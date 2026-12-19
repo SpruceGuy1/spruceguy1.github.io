@@ -239,49 +239,111 @@ export var nyc = {
     { ref: 20, x: 0, y: 9.9 }, //Frederick Douglass Circle-CPW
     { ref: 21, x: -0.5, y: 0.4 }, // Columbus Ave-62nd St.
     { ref: 23, x: -0.25, y: 0.4 }, // Broadway-62 St.
+    { ref:25, x: 0, y: -0.3}, // Columbus Circle/8th Ave
+    {ref:26, x: -0.1, y: -0.2}, // Columbus Circle smoothness
+    {ref:27, x:0.1, y:-0.1}, // Columbus Circle smoothness 
+    {ref:28, x:0.5, y:-0.2}, // CPS-7th
+    {ref:29, x:1,y:-0.2}, // CPS-6th
+    {ref:31, x:0, y:-0.4}, // 58th Street-8th Avenue
+    {ref:32, x:0.5, y:-0.4}, // 58th Street-7th Avenue
+    {ref:36, x:-0.5, y:-0.2}, // 59th Street-9th Avenue
+    {ref:39, x:-0.5, y:-0.4}, // 58th Street-9th Avenue
+    {ref:40, x:-0.5, y:0.6}, // 63rd Street-Columbus Avenue
+    {ref:41, x:0, y:0.6}, // 63rd Street-CPW
+    {ref:43, x:-0.3, y:0.6}, // 63rd Street-Bway
+    {ref:44, x:-1, y:-0.2}, // 59th-Amsterdam
+    {ref:45, x:-1, y:0}, // 60th-Amsterdam
+    {ref:46, x:-1, y:.2}, // 61st-Amsterdam
+    {ref:47, x:-1, y:.4}, // 62nd-Amsterdam
+    {ref:48, x:-1, y:.6}, // 63rd-Amsterdam
+   // {ref:44, x:0, y:0}, // comment
+   // {ref:44, x:-1, y:0}, // comment
+
   ],
   ways: [
     {
       ref: 2,
       tags: { name: "Central Park West", road: "secondary" },
-      data: [0, 1, 6],
+      data: [0, 1, 6, 41],
     },
     {
+
       ref: 5,
       tags: { name: "West 61st Street", road: "residential" },
-      data: [4, 3, 1],
+      data: [46, 4, 3, 1],
     },
     {
       ref: 9,
       tags: { name: "Broadway", road: "primary" },
-      data: [23, 4, 7, 8],
+      data: [43, 23, 4, 7, 8],
     },
     {
       ref: 10,
       tags: { name: "Columbus Circle", road: "primary" },
-      data: [0, 8],
+      data: [0, 8, 26, 25, 15, 27, 0],
     },
     {
       ref: 12,
       tags: { name: "Columbus Ave", road: "tertiary" },
-      data: [21, 3, 11],
+      data: [40, 21, 3, 11, 36],
     },
     {
       ref: 13,
       tags: { name: "W 60 St.", road: "residential" },
-      data: [7, 11],
+      data: [7, 11, 45],
     },
     {
       ref: 22,
       tags: { name: "W 62 St.", road: "residential" },
-      data: [21, 23, 6],
+      data: [47, 21, 23, 6],
     },
+    {
+      ref:30,
+      tags: {name:"Central Park S.", road: "secondary"},
+      data:[15,28,29,16]
+    },
+    {
+      ref:33,
+      tags:{name:"8th Avenue", road:"secondary"},
+      data:[31,25]
+    },
+    {
+      ref:34,
+      tags:{name:"W 58 St.", road:"residential"},
+      data:[39, 31, 32]
+    },
+    {
+      ref:35,
+      tags:{name:"7th Ave.", road:"tertiary"},
+      data:[28,32]
+
+    },
+    {
+      ref:37,
+      tags:{name:"9th Ave.", road:"tertiary"},
+      data:[36, 39]
+    },
+    {
+      ref:38,
+      tags:{name:"W 57 St.", road:"primary"}
+    },
+    {
+      ref:42,
+      tags:{name:"W 63 St.", road:"residential"},
+      data:[41,43,40,48]
+    },
+    {
+      ref:49,
+      tags:{name:"Amsterdam Ave", road:"tertiary"},
+      data:[44,45,46,47,48]
+    }
   ],
   areas: [
     {
       ref: 14,
       tags: { name: "Central Park", type: "park" },
-      data: [6, 1, 0, 15, 16, 17, 18, 19, 20],
+      data: [6, 1, 0, 27, 15, 28, 29, 16, 17, 18, 19, 20],
     },
+
   ],
 };
