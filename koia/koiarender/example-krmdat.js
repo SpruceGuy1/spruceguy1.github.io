@@ -249,12 +249,12 @@ export var nyc = {
     {
       ref: 5,
       tags: { name: "West 61st Street", road: "residential" },
-      data: [23, 4, 3, 1],
+      data: [4, 3, 1],
     },
     {
       ref: 9,
       tags: { name: "Broadway", road: "primary" },
-      data: [4, 7, 8],
+      data: [23, 4, 7, 8],
     },
     {
       ref: 10,
