@@ -32,7 +32,7 @@ function style(a, b) {
       } else if (b.tags.road == "tertiary") {
         retval.color = "#ffff00";
         retval.zoom = [5, 8];
-      } else if (b.tags.road == "street") {
+      } else if (b.tags.road == "street" || b.tags.road == "residential") {
         retval.color = "#808080";
         retval.zoom = [5, 8];
       } else if (b.tags.road == "footpath") {
@@ -165,7 +165,7 @@ export function convert(d) {
       dash: style(1, way).dash || way.dash || [],
     });
 
-    if (way.tags?.name) {
+    /*if (way.tags?.name) {
       const first = nodes[Math.floor((nodes.length - 1) / 2)];
       const second = nodes[Math.ceil((nodes.length - 1) / 2)];
       text.push({
@@ -175,7 +175,20 @@ export function convert(d) {
         minZoom: style(1, way).zoom[0],
         maxZoom: style(1, way).zoom[1],
       });
-    }
+    }*/
+   if (way.tags?.name) {
+  const first = nodes[Math.floor((nodes.length - 1) / 2)];
+  const second = nodes[Math.ceil((nodes.length - 1) / 2)];
+  const zoomRange = style(1, way).zoom;
+
+  text.push({
+    x: (first.x + second.x) / 2,
+    y: (first.y + second.y) / 2,
+    text: way.tags.name,
+    minZoom: zoomRange?.[0],
+    maxZoom: zoomRange?.[1],
+  });
+}
   }
   const areas = [];
 
