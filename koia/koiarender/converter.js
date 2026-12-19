@@ -19,8 +19,8 @@ function style(a, b, invis = false) {
         retval.image = "/images/koia/airport.png";
       } else if (b?.tags?.type == "ferry") {
         retval.image = "/images/koia/ferry.png";
-      } else if(invis){
-        retval.style = "invis"
+      } else if (invis) {
+        retval.style = "invis";
       }
       break;
     case 1:
@@ -142,7 +142,7 @@ export function convert(d, invis) {
           height: 16,
           width: 16,
         },
-    style: invis ? "invis" : undefined
+    style: invis ? "invis" : undefined,
   }));
 
   const nodesByRef = new Map(points.map((point) => [point.ref, point]));
