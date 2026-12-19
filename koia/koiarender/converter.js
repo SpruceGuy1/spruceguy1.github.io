@@ -176,19 +176,19 @@ export function convert(d) {
         maxZoom: style(1, way).zoom[1],
       });
     }*/
-   if (way.tags?.name) {
-  const first = nodes[Math.floor((nodes.length - 1) / 2)];
-  const second = nodes[Math.ceil((nodes.length - 1) / 2)];
-  const zoomRange = style(1, way).zoom;
+    if (way.tags?.name) {
+      const first = nodes[Math.floor((nodes.length - 1) / 2)];
+      const second = nodes[Math.ceil((nodes.length - 1) / 2)];
+      const zoomRange = style(1, way).zoom;
 
-  text.push({
-    x: (first.x + second.x) / 2,
-    y: (first.y + second.y) / 2,
-    text: way.tags.name,
-    minZoom: zoomRange?.[0],
-    maxZoom: zoomRange?.[1],
-  });
-}
+      text.push({
+        x: (first.x + second.x) / 2,
+        y: (first.y + second.y) / 2,
+        text: way.tags.name,
+        minZoom: zoomRange?.[0],
+        maxZoom: zoomRange?.[1],
+      });
+    }
   }
   const areas = [];
 
