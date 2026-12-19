@@ -262,6 +262,8 @@ export var nyc = {
     {ref:54, x:-0.5, y:0.8}, // 64th-Columbus
     {ref:55, x:0, y:0.8}, // 64th-CPW
     {ref:56, x:0, y:1}, // 65th-CPW
+    {ref:59, x:-1, y:0.8}, // 64th-Amsterdam
+    {ref:60, x:-0.5, y:1}, // 65th-Amsterdam
     //{ref:54, x:-0.5, y:0.8}, // 64th-Columbus
 
   ],
@@ -338,7 +340,7 @@ export var nyc = {
     {
       ref: 49,
       tags: { name: "Amsterdam Ave", road: "tertiary" },
-      data: [44, 45, 46, 47, 48],
+      data: [44, 45, 46, 47, 48, 59, 60],
     },
     {
       ref:50,
@@ -348,12 +350,12 @@ export var nyc = {
     {
       ref:57,
       tags:{name:"W 64 St.", road:"residential"},
-      data:[54,52,55]
+      data:[59,54,52,55]
     },
     {
       ref:58,
       tags:{name:"W 65 St.", road:"tertiary"},
-      data:[53,56]
+      data:[53,56,60]
     }
   ],
   areas: [
