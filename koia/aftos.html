@@ -230,14 +230,14 @@
         turns = 0;
         $("#time").text(turns);
         loadData(tiles);
-        render(document.getElementById("render"), scene.data, {
+        render(document.getElementById("render"), scene.data,0,0, {
           pixelGrid: true,
           pgs: currentPGS,
         });
       });
       loadData(data);
       //  (document.getElementById("render"), scene.data);
-      render(document.getElementById("render"), scene.data, {
+      render(document.getElementById("render"), scene.data,0,0, {
         pixelGrid: true,
         pgs: currentPGS || 4,
       });
@@ -269,7 +269,7 @@
                 : 4;
           }
           loadData(selectedMap.data);
-          render(document.getElementById("render"), scene.data, {
+          render(document.getElementById("render"), scene.data, 0,0,{
             pixelGrid: true,
             pgs: currentPGS,
           });
@@ -287,7 +287,7 @@
           currentPGS = pgsValue;
           hasCustomPGS = true;
           loadData(data);
-          render(document.getElementById("render"), scene.data, {
+          render(document.getElementById("render"), scene.data,0,0, {
             pixelGrid: true,
             pgs: currentPGS,
           });
@@ -926,7 +926,7 @@
           }
         }
         loadData(iter[iter.length - 1]);
-        render(document.getElementById("render"), scene.data, {
+        render(document.getElementById("render"), scene.data, 0,0,{
           pixelGrid: true,
           pgs: currentPGS,
         });

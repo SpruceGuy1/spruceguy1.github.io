@@ -31,9 +31,13 @@ export class Scene {
 function render(
   el,
   json,
+  
+
   cox = 0,
   coy = 0,
-  { pixelGrid = false, pgs = 4, zoom = 1 } = {},
+  
+  
+  { pixelGrid = false, pgs = 4, zoom = 1, width} = {},
 ) {
   if (!el) {
     throw new TypeError("A container element is required");
@@ -53,9 +57,21 @@ function render(
   const text = Array.isArray(data.text) ? data.text : [];
   const canvas = document.createElement("canvas");
   // const size = Math.max(1, Math.min(el.clientWidth || 600, 600));
-  const size = pixelGrid
+  /*const size = pixelGrid
     ? 16 * (pgs || 4) // 16px per grid unit
-    : Math.max(1, Math.min(el.clientWidth || 600, 600));
+    : Math.max(1, Math.min(el.clientWidth || 600, 600));*/
+    if (
+  !pixelGrid &&
+  width !== undefined &&
+  (!Number.isInteger(width) || width <= 48)
+) {
+  throw new TypeError("width must be an integer greater than 48");
+}
+
+const size = pixelGrid
+  ? 16 * (pgs || 4)
+  : width ?? Math.max(1, Math.min(el.clientWidth || 600, 600));
+  console.log(size)
   const padding = 24;
   const pixelRatio = window.devicePixelRatio || 1;
   /*function getPointByRef(r) {
@@ -70,8 +86,8 @@ function render(
   function getPointByRef(ref) {
     return points.find((point) => point?.ref === ref);
   }
-  canvas.width = size * pixelRatio;
-  canvas.height = size * pixelRatio;
+  canvas.width = (size) * pixelRatio;
+  canvas.height = ( size) * pixelRatio;
   canvas.style.width = `${size}px`;
   canvas.style.height = `${size}px`;
   canvas.setAttribute("role", "img");

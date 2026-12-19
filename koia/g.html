@@ -66,8 +66,9 @@
         drawMap();
       });
       function drawMap() {
-        render(document.getElementById("r"), convert(d, st), cox, coy, {
+        render(document.getElementById("r"), convert(d, st), 600, 600, cox, coy, {
           zoom,
+          width:800,
         });
       }
 
