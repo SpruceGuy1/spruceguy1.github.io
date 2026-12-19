@@ -222,8 +222,9 @@ function render(
             x: offsetX + (point.x - minX) * scale,
             y: size - offsetY - (point.y - minY) * scale,
           });*/
-
+        context.fillStyle = "#000000"
         context.save();
+        
         if (t.align) context.textAlign = t.align;
         if (t.baseline) context.textBaseline = t.baseline;
         if (t.color) context.fillStyle = t.color;

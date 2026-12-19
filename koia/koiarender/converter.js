@@ -1,4 +1,4 @@
-function style(a, b) {
+function style(a, b, invis = false) {
   // 1: way 2: area
   var retval = {
     color: undefined,
@@ -19,6 +19,8 @@ function style(a, b) {
         retval.image = "/images/koia/airport.png";
       } else if (b?.tags?.type == "ferry") {
         retval.image = "/images/koia/ferry.png";
+      } else if(invis){
+        retval.style = "invis"
       }
       break;
     case 1:
@@ -117,7 +119,7 @@ function style(a, b) {
   return retval;
 }
 */
-export function convert(d) {
+export function convert(d, invis) {
   if (d?.["kr-type"] !== "map") {
     throw new Error("Expected a map");
   }
@@ -126,20 +128,21 @@ export function convert(d) {
     ref: node.ref,
     x: node.x,
     y: node.y,
-    oval: style(0, node).isOval
+    oval: style(0, node, invis).isOval
       ? {
-          color: style(0, node).color || node.color || "#000000",
+          color: style(0, node, invis).color || node.color || "#000000",
           pxwidth: 8,
           pxheight: 8,
         }
       : undefined,
-    image: style(0, node).isOval
+    image: style(0, node, invis).isOval
       ? undefined
       : {
-          src: style(0, node).image,
+          src: style(0, node, invis).image,
           height: 16,
           width: 16,
         },
+    style: invis ? "invis" : undefined
   }));
 
   const nodesByRef = new Map(points.map((point) => [point.ref, point]));

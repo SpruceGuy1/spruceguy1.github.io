@@ -19,6 +19,7 @@
     <button id="pan-right" type="button">Pan right</button>
     <button id="pan-up" type="button">Pan up</button>
     <button id="pan-down" type="button">Pan down</button>
+    <button id="toggle">Toggle point style</button>
     <script type="module">
       import { Scene, render } from "./renderer.js";
       import { convert } from "./koiarender/converter.js";
@@ -44,6 +45,8 @@
       let zoom = 1;
       let cox = 0;
       let coy = 0;
+      var st = false
+      $("#toggle").click(function(){st = !st})
       $("#pan-left").on("click", () => {
         cox += 0.5;
         drawMap();
@@ -61,7 +64,7 @@
         drawMap();
       });
       function drawMap() {
-        render(document.getElementById("r"), convert(d), cox, coy, { zoom });
+        render(document.getElementById("r"), convert(d, st), cox, coy, { zoom });
       }
 
       document.getElementById("zoom-in").addEventListener("click", () => {
