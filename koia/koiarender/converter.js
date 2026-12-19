@@ -28,16 +28,16 @@ function style(a, b) {
         retval.color = "#ff0000";
       } else if (b.tags.road == "secondary") {
         retval.color = "#ff8000";
-        retval.zoom = [5,8]
+        retval.zoom = [5, 8];
       } else if (b.tags.road == "tertiary") {
         retval.color = "#ffff00";
-        retval.zoom = [5,8]
+        retval.zoom = [5, 8];
       } else if (b.tags.road == "street") {
         retval.color = "#808080";
-        retval.zoom = [5,8]
+        retval.zoom = [5, 8];
       } else if (b.tags.road == "footpath") {
         retval.color = "#8000ff";
-        retval.zoom = [5,8]
+        retval.zoom = [5, 8];
       } else if (b.tags.road == "railway") {
         retval.dash = [4, 4];
       } else if (b.tags.road == "ferry") {
@@ -172,9 +172,8 @@ export function convert(d) {
         x: (first.x + second.x) / 2,
         y: (first.y + second.y) / 2,
         text: way.tags.name,
-        minZoom: style(1,way).zoom[0],
-                maxZoom: style(1,way).zoom[1]
-
+        minZoom: style(1, way).zoom[0],
+        maxZoom: style(1, way).zoom[1],
       });
     }
   }
