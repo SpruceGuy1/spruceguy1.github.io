@@ -19,7 +19,9 @@ function style(a, b, invis = false) {
         retval.image = "/images/koia/airport.png";
       } else if (b?.tags?.type == "ferry") {
         retval.image = "/images/koia/ferry.png";
-      } else if (invis) {
+      } else if(b?.tags?.type == "museum"){
+        retval.image="/images/koia/museum.png"
+      }else if (invis) {
         retval.style = "invis";
       }
       break;
