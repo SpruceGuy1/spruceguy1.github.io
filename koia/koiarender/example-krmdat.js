@@ -256,14 +256,14 @@ export var nyc = {
     { ref: 46, x: -1, y: 0.2 }, // 61st-Amsterdam
     { ref: 47, x: -1, y: 0.4 }, // 62nd-Amsterdam
     { ref: 48, x: -1, y: 0.6 }, // 63rd-Amsterdam
-    {ref:51, x:-1.5, y:-0.2}, // 59th-West End
-    {ref:52, x:-0.4, y:0.8}, // 64th-Broadway
-    {ref:53, x:-0.5, y:1}, //65th-Columbus-Bway
-    {ref:54, x:-0.5, y:0.8}, // 64th-Columbus
-    {ref:55, x:0, y:0.8}, // 64th-CPW
-    {ref:56, x:0, y:1}, // 65th-CPW
-    {ref:59, x:-1, y:0.8}, // 64th-Amsterdam
-    {ref:60, x:-0.5, y:1}, // 65th-Amsterdam
+    { ref: 51, x: -1.5, y: -0.2 }, // 59th-West End
+    { ref: 52, x: -0.4, y: 0.8 }, // 64th-Broadway
+    { ref: 53, x: -0.5, y: 1 }, //65th-Columbus-Bway
+    { ref: 54, x: -0.5, y: 0.8 }, // 64th-Columbus
+    { ref: 55, x: 0, y: 0.8 }, // 64th-CPW
+    { ref: 56, x: 0, y: 1 }, // 65th-CPW
+    { ref: 59, x: -1, y: 0.8 }, // 64th-Amsterdam
+    { ref: 60, x: -0.5, y: 1 }, // 65th-Amsterdam
     //{ref:54, x:-0.5, y:0.8}, // 64th-Columbus
   ],
   ways: [
@@ -347,15 +347,15 @@ export var nyc = {
       data: [36, 44, 51],
     },
     {
-      ref:57,
-      tags:{name:"W 64 St.", road:"residential"},
-      data:[59,54,52,55]
+      ref: 57,
+      tags: { name: "W 64 St.", road: "residential" },
+      data: [59, 54, 52, 55],
     },
     {
-      ref:58,
-      tags:{name:"W 65 St.", road:"tertiary"},
-      data:[53,56,60]
-    }
+      ref: 58,
+      tags: { name: "W 65 St.", road: "tertiary" },
+      data: [53, 56, 60],
+    },
   ],
   areas: [
     {
