@@ -1,0 +1,1 @@
+print("Hello, "+input("wut yo neame"))

@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+  <head>
+    <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+    <script>
+      eruda.init();
+    </script>
+  </head>
+  <body>
+    <div id="r"></div>
+    <button id="swap">swap</button>
+    106
+    <button id="zoom-in" type="button">Zoom in</button>
+    <button id="zoom-out" type="button">Zoom out</button>
+    <button id="zoom-reset" type="button">Reset zoom</button>
+    <button id="pan-left" type="button">Pan left</button>
+    <button id="pan-right" type="button">Pan right</button>
+    <button id="pan-up" type="button">Pan up</button>
+    <button id="pan-down" type="button">Pan down</button>
+    <button id="toggle">Toggle point style</button>
+    <script type="module">
+      import { Scene, render } from "./renderer.js";
+      import { convert } from "./koiarender/converter.js";
+      import {
+        testData,
+        allPossible,
+        newfeatures,
+        nyc,
+      } from "./koiarender/example-krmdat.js";
+      /*var d = testData;
+      render(document.getElementById("r"), convert(testData));
+      document.getElementById("swap").addEventListener("click", () => {
+        if (d === testData) {
+          d = allPossible;
+        } else if (d === allPossible) {
+          d = newfeatures;
+        } else {
+          d = testData;
+        }
+        render(document.getElementById("r"), convert(d));
+      });*/
+      let d = testData;
+      let zoom = 1;
+      let cox = 0;
+      let coy = 0;
+      var st = false;
+      $("#toggle").click(function () {
+        st = !st;
+      });
+      $("#pan-left").on("click", () => {
+        cox += 0.5;
+        drawMap();
+      });
+      $("#pan-right").on("click", () => {
+        cox -= 0.5;
+        drawMap();
+      });
+      $("#pan-up").on("click", () => {
+        coy -= 0.5;
+        drawMap();
+      });
+      $("#pan-down").on("click", () => {
+        coy += 0.5;
+        drawMap();
+      });
+      function drawMap() {
+        render(
+          document.getElementById("r"),
+          convert(d, st),
+
+          cox,
+          coy,
+          {
+            zoom,
+            width: 800,
+          },
+        );
+      }
+
+      document.getElementById("zoom-in").addEventListener("click", () => {
+        zoom = Math.min(8, zoom + 1);
+        drawMap();
+      });
+
+      document.getElementById("zoom-out").addEventListener("click", () => {
+        zoom = Math.max(1, zoom - 1);
+        drawMap();
+      });
+
+      document.getElementById("zoom-reset").addEventListener("click", () => {
+        zoom = 1;
+        drawMap();
+      });
+
+      document.getElementById("swap").addEventListener("click", () => {
+        if (d === testData) {
+          d = allPossible;
+        } else if (d === allPossible) {
+          d = newfeatures;
+        } else if (d === nyc) {
+          d = testData;
+        } else {
+          d = nyc;
+        }
+        drawMap();
+      });
+
+      drawMap();
+    </script>
+  </body>
+</html>
