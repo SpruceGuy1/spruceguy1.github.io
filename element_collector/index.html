@@ -15,9 +15,8 @@
       Based on
       <a href="https://angarg12.github.io/nucleogenesis/">Nucleogenesis</a>
     </h2>
-    1H: <span id="h1">10</span>
-    2H: <span id="h2">0</span>
-    3H: <span id="h3">0</span>
+    1H: <span id="h1">10</span> 2H: <span id="h2">0</span> 3H:
+    <span id="h3">0</span>
 
     <ul>
       <li>
@@ -47,15 +46,15 @@
       };
       var EL = {
         hydrogen: {
-          h1: 0.9900,
+          h1: 0.99,
           h2: 0.0099,
-          h3: 0.0001
+          h3: 0.0001,
         },
-        helium:{
+        helium: {
           he3: 0.05,
-          he4: 0.95
-        }
-      }
+          he4: 0.95,
+        },
+      };
 
       var gens = {
         ht1: {
@@ -84,13 +83,13 @@
         if (player.h1 >= gens.ht1.price) {
           player.h1 -= gens.ht1.price;
           setInterval(() => {
-            var R = Math.random()
-            if(R <= EL.hydrogen.h1 ){
-            player.h1 += gens.ht1.amount;
-            }else if(R <= EL.hydrogen.h2 + EL.hydrogen.h1){
-              player.h2 += gens.ht1.amount
-            }else{
-              player.h3 += gens.ht1.amount
+            var R = Math.random();
+            if (R <= EL.hydrogen.h1) {
+              player.h1 += gens.ht1.amount;
+            } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+              player.h2 += gens.ht1.amount;
+            } else {
+              player.h3 += gens.ht1.amount;
             }
             update();
           }, 1000);
