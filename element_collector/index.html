@@ -7,7 +7,7 @@
     <script src="//cdn.jsdelivr.net/npm/eruda"></script>
     <script>
       eruda.init();
-     /* function LocalSave() {
+      /* function LocalSave() {
         alert(JSON.atob(JSON.stringify([p, gens])));
       }
       function LocalLoad() {
@@ -105,20 +105,19 @@
         if (p.h1 >= gens.ht1.price) {
           p.h1 -= gens.ht1.price;
           gens.ht1.has++;
-          
-            setInterval(() => {
-              var R = Math.random();
-              if (R <= EL.hydrogen.h1) {
-                p.h1 += gens.ht1.amount;
-              } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
-                p.h2 += gens.ht1.amount;
-              } else {
-                p.h3 += gens.ht1.amount;
-              }
-              update();
-            }, 1000),
-          
-          gens.ht1.pog *= 1.1;
+
+          (setInterval(() => {
+            var R = Math.random();
+            if (R <= EL.hydrogen.h1) {
+              p.h1 += gens.ht1.amount;
+            } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+              p.h2 += gens.ht1.amount;
+            } else {
+              p.h3 += gens.ht1.amount;
+            }
+            update();
+          }, 1000),
+            (gens.ht1.pog *= 1.1));
           gens.ht1.price = Math.round(gens.ht1.pog);
           update();
         }
@@ -181,7 +180,7 @@
         p = g[0];
         gens = g[1];
       }*/
-     function LocalSave() {
+      function LocalSave() {
         alert(btoa(JSON.stringify([p, gens])));
       }
       function LocalLoad() {
