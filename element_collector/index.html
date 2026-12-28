@@ -7,6 +7,15 @@
     <script src="//cdn.jsdelivr.net/npm/eruda"></script>
     <script>
       eruda.init();
+     /* function LocalSave() {
+        alert(JSON.atob(JSON.stringify([p, gens])));
+      }
+      function LocalLoad() {
+        var pr = prompt("Enter your data");
+        var g = JSON.parse(JSON.btoa(pr));
+        p = g[0];
+        gens = g[1];
+      }*/
     </script>
   </head>
   <body class="style3">
@@ -15,9 +24,13 @@
       Based on
       <a href="https://angarg12.github.io/nucleogenesis/">Nucleogenesis</a>
     </h2>
-    1H: <span id="h1">10</span> 2H: <span id="h2">0</span> 3H:
-    <span id="h3">0</span>
-
+    <pre>
+    1H: <span id="h1">10</span> 
+    2H: <span id="h2">0</span>
+    3H: <span id="h3">0</span>
+    3He: <span id="he3">0</span> 
+    4He: <span id="he4">0</span>
+    </pre>
     <ul>
       <li>
         <button id="ht1">
@@ -35,8 +48,8 @@
         </button>
       </li>
     </ul>
-    <button onclick="LocalSave()">Export Save (copy this data)</button>
-    <button onclick="LocalLoad()">Load Exported Save</button>
+    <button id="save">Export Save (copy this data)</button>
+    <button id="load">Load Exported Save</button>
     <script src="script.js"></script>
     <script type="module">
       //import {Element, Isotope, Ion, chem} from "./script.js"
@@ -92,7 +105,7 @@
         if (p.h1 >= gens.ht1.price) {
           p.h1 -= gens.ht1.price;
           gens.ht1.has++;
-          ints.push(
+          
             setInterval(() => {
               var R = Math.random();
               if (R <= EL.hydrogen.h1) {
@@ -104,7 +117,7 @@
               }
               update();
             }, 1000),
-          );
+          
           gens.ht1.pog *= 1.1;
           gens.ht1.price = Math.round(gens.ht1.pog);
           update();
@@ -130,14 +143,36 @@
           update();
         }
       });
+      $("#het1").click(function () {
+        if (p.h1 >= gens.het1.price) {
+          p.h1 -= gens.het1.price;
+          gens.het1.has++;
+          setInterval(() => {
+            var R = Math.random();
+            if (R <= EL.helium.he3) {
+              p.he3 += gens.het1.amount;
+            } else {
+              p.he4 += gens.het1.amount;
+            }
+            update();
+          }, 1000);
+          gens.het1.pog *= 1.3;
+          gens.het1.price = Math.round(gens.het1.pog);
+          update();
+        }
+      });
       function update() {
         $("#h1").text(p.h1);
         $("#h2").text(p.h2);
         $("#h3").text(p.h3);
+        $("#he3").text(p.he3);
+        $("#he4").text(p.he4);
 
         $("#ht1p").text(gens.ht1.price);
+        $("#ht2p").text(gens.ht2.price);
+        $("#het1p").text(gens.het1.price);
       }
-      function LocalSave() {
+      /*function LocalSave() {
         alert(JSON.atob(JSON.stringify([p, gens])));
       }
       function LocalLoad() {
@@ -145,7 +180,41 @@
         var g = JSON.parse(JSON.btoa(pr));
         p = g[0];
         gens = g[1];
+      }*/
+     function LocalSave() {
+        alert(btoa(JSON.stringify([p, gens])));
       }
+      function LocalLoad() {
+        var pr = prompt("Enter your data");
+        var g = JSON.parse(atob(pr));
+        p = g[0];
+        gens = g[1];
+        for (const key in gens) {
+          if (gens.hasOwnProperty(key)) {
+            const generator = gens[key];
+            for (let i = 0; i < generator.has; i++) {
+              setInterval(() => {
+                var R = Math.random();
+                if (R <= EL.hydrogen.h1) {
+                  p.h1 += generator.amount;
+                } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+                  p.h2 += generator.amount;
+                } else {
+                  p.h3 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          }
+        }
+        update();
+      }
+      $("#save").click(function () {
+        LocalSave();
+      });
+      $("#load").click(function () {
+        LocalLoad();
+      });
     </script>
   </body>
 </html>
