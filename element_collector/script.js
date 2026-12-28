@@ -96,12 +96,24 @@ Object.assign(chem, {
     {},
     "4he",
   ),
-});
+})
+ chem.h_3=new Isotope(
+    "3H",
+    true,
+    388523520,
+    [chem.he_3, chem.sub.elec, chem.sub.elec_neut],
+    [],
+    {},
+    "3h",
+    2
+  )
+  export { Element, Isotope, Ion, chem };
+
 /* example reactant for Element.reactWith() method:
     let reactants = [
         chem.sodium.ions("1p"),
 ]
-        console.log(chem.chlorine.ions("1n").reactWith(reactants).common_name)
+        console.log(chem.chlorine.ions("1n").reactWith(reactants)[0].common_name)
         Expected output: "table salt"
 */
 // test:

@@ -59,7 +59,7 @@
     <button id="load">Load Exported Save</button>
     <script src="script.js"></script>
     <script type="module">
-      //import {Element, Isotope, Ion, chem} from "./script.js"
+      import {Element, Isotope, Ion, chem} from "./script.js"
       var p = {
         h1: 10,
         h2: 0,
@@ -247,6 +247,7 @@
                 p.h2 += generator.amount;
               } else {
                 p.h3 += generator.amount;
+
               }
               update();
             }, 1000);
@@ -260,6 +261,18 @@
       $("#load").click(function () {
         LocalLoad();
       });
+      setInterval(() => {
+        if(p.h3){
+          var halflife = chem.h_3.hl
+          var decayRate = Math.log(2) / halflife;
+          var decayedAmount = Math.round(p.h3 * decayRate)
+          if(decayedAmount >= 1){
+            p.h3 -= decayedAmount;
+            p.he3 += decayedAmount;
+          }
+
+        }
+      }, 1000);
     </script>
   </body>
 </html>
