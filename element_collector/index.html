@@ -63,7 +63,8 @@
           gives: EL.hydrogen,
           amount: 1,
           cost: chem.h1,
-          price: 10,pog:10,
+          price: 10,
+          pog: 10,
         },
         ht2: {
           name: "Tier II Hydrogen generator",
@@ -71,7 +72,7 @@
           amount: 5,
           cost: chem.h1,
           price: 25,
-          pog: 25
+          pog: 25,
         },
         het1: {
           name: "Tier I Helium generator",
@@ -79,7 +80,7 @@
           amount: 1,
           cost: chem.h1,
           price: 500,
-          pog:500
+          pog: 500,
         },
       };
       $("#ht1").click(function () {
@@ -97,7 +98,7 @@
             update();
           }, 1000);
           gens.ht1.pog *= 1.1;
-          gens.ht1.price = Math.round(gens.ht1.pog)
+          gens.ht1.price = Math.round(gens.ht1.pog);
           update();
         }
       });

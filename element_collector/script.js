@@ -36,15 +36,13 @@ class Ion extends Element {
   }
 }
 var chem = {
-
-  molecules:{
-    H2:"not ready"
+  molecules: {
+    H2: "not ready",
   },
-  ions:{},
-  sub:{}
-}
-Object.assign(chem,{
-
+  ions: {},
+  sub: {},
+};
+Object.assign(chem, {
   h_1: new Element(
     "1H",
     ["selfisotope", chem.h_2, chem.h_3],
@@ -56,7 +54,10 @@ Object.assign(chem,{
       { reactants: [{ id: "h" }, { id: "h" }], product: [chem.molecules.H2] },
     ],
     { "1n": chem.ions.Hn, "1p": chem.sub.proton },
-    { input: ["selfisotope", "selfisotope"], output: [chem.sub.elec_neut, chem.h_2] },
+    {
+      input: ["selfisotope", "selfisotope"],
+      output: [chem.sub.elec_neut, chem.h_2],
+    },
     "h",
   ),
   h_2: new Isotope(
@@ -77,7 +78,10 @@ Object.assign(chem,{
     undefined,
     [],
     { "1p": chem.ions.he3P },
-    { input: ["selfisotope", "selfisotope"], output: [chem.sub.proton, chem.he_4] },
+    {
+      input: ["selfisotope", "selfisotope"],
+      output: [chem.sub.proton, chem.he_4],
+    },
     "3he",
     1,
   ),
@@ -92,7 +96,7 @@ Object.assign(chem,{
     {},
     "4he",
   ),
-})
+});
 /* example reactant for Element.reactWith() method:
     let reactants = [
         chem.sodium.ions("1p"),
