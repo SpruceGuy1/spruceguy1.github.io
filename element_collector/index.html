@@ -234,24 +234,22 @@
             p[key] = g[0][key];
           }
         }
-        
+
         for (const key in g[1]) {
-        
-            const generator = g[1][key];
-            for (let i = 0; i < generator.has; i++) {
-              gens[key].has++;
-              setInterval(() => {
-                var R = Math.random();
-                if (R <= EL.hydrogen.h1) {
-                  p.h1 += generator.amount;
-                } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
-                  p.h2 += generator.amount;
-                } else {
-                  p.h3 += generator.amount;
-                }
-                update();
-              }, 1000);
-            
+          const generator = g[1][key];
+          for (let i = 0; i < generator.has; i++) {
+            gens[key].has++;
+            setInterval(() => {
+              var R = Math.random();
+              if (R <= EL.hydrogen.h1) {
+                p.h1 += generator.amount;
+              } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+                p.h2 += generator.amount;
+              } else {
+                p.h3 += generator.amount;
+              }
+              update();
+            }, 1000);
           }
         }
         update();
