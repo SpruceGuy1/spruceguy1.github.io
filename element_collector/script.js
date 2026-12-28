@@ -54,6 +54,6 @@ h_2: new Isotope("2H", false, Infinity, undefined, [/* later */], {"1n": chem.io
 */
 // test:
 var OxygenTest = new Element("O", [/* test */], false, Infinity, undefined, [
-    {reactants: [{id:"test"}], product: ["Success"]}
-])
-console.log(OxygenTest.reactWith([{id:"test"}])[0])
+  { reactants: [{ id: "test" }], product: ["Success"] },
+]);
+console.log(OxygenTest.reactWith([{ id: "test" }])[0]);
