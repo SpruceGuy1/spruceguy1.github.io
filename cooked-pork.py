@@ -1,0 +1,1 @@
+print("i am a python i am a snake i will kill you, "+input('ablgllael'))

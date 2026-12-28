@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Render Project OSM File</title>
+    <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <script>
+      eruda.init();
+    </script>
+    <!-- 1. Include Leaflet CSS
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css"
+      integrity="sha256-WdbqLCPNz8wdI4pj0sgfro615mrVokisx2mybHOChVA="
+      crossorigin="anonymous"
+    />-->
+    <!--script type="importmap">
+{
+	"imports": {
+		"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"
+	},
+	"integrity": {
+		"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js": "sha256-RqF/E7qF7DYVATBN4l6jjpURKgUVQGkFS9SAjMj1DD8="
+	}
+}
+</script 
+    <script
+      src="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet-global.js"
+      integrity="sha256-dptkqQa8wLcbuIJF0NSi6hf3kp8/WMbPnEzgQAyzZqI="
+      crossorigin="anonymous"
+    ></script>-->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="/modules/general/osmtogeojson.js"></script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      #map {
+        height: 100vh;
+        width: 100vw;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- 2. Include Leaflet JS and osmtogeojson -->
+
+    <script>
+      // Initialize the Leaflet map
+      const map = L.map("map").setView([40.7128, -74.006], 13);
+
+      // Add OpenStreetMap background tiles
+
+      // Fetch the local project .osm file (update filename if needed)
+      fetch("./data.xml")
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+          return response.text();
+        })
+        .then((xmlText) => {
+          // Parse the raw text into an XML DOM object
+          const parser = new DOMParser();
+          const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+
+          // Convert OSM XML to GeoJSON
+          const geojsonData = osmtogeojson(xmlDoc);
+
+          // Render GeoJSON on the Leaflet map
+          const osmLayer = L.geoJSON(geojsonData, {
+            /*     style: {
+              color: "#0066ff",
+              weight: 2,
+              fillOpacity: 0.25,
+            },*/
+            style: (feature) => {
+              const highway =
+                feature.properties?.highway ??
+                feature.properties?.tags?.highway;
+
+              if (highway === "trunk") {
+                return { color: "#65a765", weight: 4 };
+              }
+              if (highway === "secondary") {
+                return { color: "#e6bb45", weight: 3 };
+              }
+              return { color: "#888888", weight: 2, fillOpacity: 0.25 };
+            },
+            onEachFeature: function (feature, layer) {
+              if (
+                feature.properties &&
+                Object.keys(feature.properties).length > 0
+              ) {
+                const tags = Object.entries(feature.properties)
+                  .map(([key, value]) => `<b>${key}:</b> ${value}`)
+                  .join("<br>");
+                layer.bindPopup(tags);
+              }
+            },
+          }).addTo(map);
+
+          // Zoom the map to fit the loaded OSM data
+          if (osmLayer.getBounds().isValid()) {
+            map.fitBounds(osmLayer.getBounds());
+          }
+        })
+        .catch((error) => {
+          console.error("Error loading the OSM file:", error);
+        });
+    </script>
+  </body>
+</html>
