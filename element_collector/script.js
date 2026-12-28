@@ -61,13 +61,13 @@ var chem = {
     "2h",
     1,
   ),
-he_3: new Isotope(
+  he_3: new Isotope(
     "3He",
     false,
     Infinity,
     undefined,
     [],
-    {"1p": chem.ions.he3P},
+    { "1p": chem.ions.he3P },
     { input: [chem.he_3, chem.he_3], output: [chem.sub.proton, chem.he_4] },
     "3he",
     1,
@@ -79,11 +79,10 @@ he_3: new Isotope(
     Infinity,
     undefined,
     [],
-    {"1p": chem.ions.he4P, "2p": chem.alpha},
+    { "1p": chem.ions.he4P, "2p": chem.alpha },
     { input: [chem.he_4, chem.he_4], output: [chem.sub.proton, chem.he_4] },
     "4he",
   ),
-  
 };
 /* example reactant for Element.reactWith() method:
     let reactants = [
