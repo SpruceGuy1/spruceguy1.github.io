@@ -46,7 +46,7 @@ var chem = {
       // reactions with plain hydrogen atom
       { reactants: [{ id: "h" }, { id: "h" }], product: [chem.molecules.H2] },
     ],
-    { "1n": chem.ions.Hn, "1p": chem.ions.Hp },
+    { "1n": chem.ions.Hn, "1p": chem.sub.proton },
     { input: [chem.h_1, chem.h_1], output: [chem.sub.elec_neut, chem.h_2] },
     "h",
   ),
@@ -61,6 +61,29 @@ var chem = {
     "2h",
     1,
   ),
+he_3: new Isotope(
+    "3He",
+    false,
+    Infinity,
+    undefined,
+    [],
+    {"1p": chem.ions.he3P},
+    { input: [chem.he_3, chem.he_3], output: [chem.sub.proton, chem.he_4] },
+    "3he",
+    1,
+  ),
+  he_4: new Element(
+    "4He",
+    [chem.he_3, chem.he_4],
+    false,
+    Infinity,
+    undefined,
+    [],
+    {"1p": chem.ions.he4P, "2p": chem.alpha},
+    { input: [chem.he_4, chem.he_4], output: [chem.sub.proton, chem.he_4] },
+    "4he",
+  ),
+  
 };
 /* example reactant for Element.reactWith() method:
     let reactants = [

@@ -11,6 +11,42 @@
       Based on
       <a href="https://angarg12.github.io/nucleogenesis/">Nucleogenesis</a>
     </h2>
+    1H: <span id="h1">10</span>
+    <ul>
+      <li><button id="ht1">Buy a Tier I Hydrogen Generator for <span id="ht1p">10 1H</span></button></li>
+       <li><button id="ht2">Buy a Tier II Hydrogen Generator for <span id="ht2p">25 1H</span></button></li>
+       <li><button id="het1">Buy a Tier I Helium Generator for <span id="het1p">500 1H</span></button></li>
+     
+    </ul>
     <script src="script.js"></script>
+    <script>
+      var player = {
+        h1: 10,
+        h2: 0,
+        h3: 0,
+        he3: 0,
+        he4: 0
+      }
+
+      var gens = {
+        ht1: {name:"Tier I Hydrogen generator", gives:EL.hydrogen, amount: 1, cost: chem.subs.h1, price: 10},
+            ht2: {name:"Tier II Hydrogen generator", gives:EL.hydrogen, amount: 5, cost: chem.subs.h1, price: 25},
+        het1: {name:"Tier I Helium generator", gives:EL.helium, amount: 1, cost: chem.subs.h1, price: 500},
+      }
+      $("#ht1").click(function(){
+        if(player.h1 >= gens.ht1.price){
+        setInterval(()=>{
+          player.h1 += gens.ht1.amount
+          update()
+        }, 1000)
+        gens.ht1.price *= 1.1
+        update()
+        }
+      })
+      function update(){
+        $("#h1").text(p.h1)
+        $("#ht1p").text(gens.ht1.price)
+      }
+    </script>
   </body>
 </html>
