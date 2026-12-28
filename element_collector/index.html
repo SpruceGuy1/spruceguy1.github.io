@@ -36,8 +36,9 @@
       </li>
     </ul>
     <script src="script.js"></script>
-    <script>
-      var player = {
+    <script type="module">
+      //import {Element, Isotope, Ion, chem} from "./script.js"
+      var p = {
         h1: 10,
         h2: 0,
         h3: 0,
@@ -61,39 +62,42 @@
           name: "Tier I Hydrogen generator",
           gives: EL.hydrogen,
           amount: 1,
-          cost: chem.subs.h1,
-          price: 10,
+          cost: chem.h1,
+          price: 10,pog:10,
         },
         ht2: {
           name: "Tier II Hydrogen generator",
           gives: EL.hydrogen,
           amount: 5,
-          cost: chem.subs.h1,
+          cost: chem.h1,
           price: 25,
+          pog: 25
         },
         het1: {
           name: "Tier I Helium generator",
           gives: EL.helium,
           amount: 1,
-          cost: chem.subs.h1,
+          cost: chem.h1,
           price: 500,
+          pog:500
         },
       };
       $("#ht1").click(function () {
-        if (player.h1 >= gens.ht1.price) {
-          player.h1 -= gens.ht1.price;
+        if (p.h1 >= gens.ht1.price) {
+          p.h1 -= gens.ht1.price;
           setInterval(() => {
             var R = Math.random();
             if (R <= EL.hydrogen.h1) {
-              player.h1 += gens.ht1.amount;
+              p.h1 += gens.ht1.amount;
             } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
-              player.h2 += gens.ht1.amount;
+              p.h2 += gens.ht1.amount;
             } else {
-              player.h3 += gens.ht1.amount;
+              p.h3 += gens.ht1.amount;
             }
             update();
           }, 1000);
-          gens.ht1.price *= 1.1;
+          gens.ht1.pog *= 1.1;
+          gens.ht1.price = Math.round(gens.ht1.pog)
           update();
         }
       });
