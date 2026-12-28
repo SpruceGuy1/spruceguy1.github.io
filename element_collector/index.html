@@ -55,15 +55,19 @@
         </button>
       </li>
       <li>
-<button id="3ht1">Buy a Tier I Tritium Generator for <span id="3ht1p">10000</span> 1H</button>
+        <button id="3ht1">
+          Buy a Tier I Tritium Generator for <span id="3ht1p">10000</span> 1H
+        </button>
       </li>
       <li>
-        <button id="tritUpgrade">Upgrade Tritium Generator by a +0.1 multiplier for 1000 4He</button>
+        <button id="tritUpgrade">
+          Upgrade Tritium Generator by a +0.1 multiplier for 1000 4He
+        </button>
       </li>
     </ul>
     <button id="save">Export Save (copy this data)</button>
     <button id="load">Load Exported Save</button>
-    
+
     <script type="module">
       import { Element, Isotope, Ion, chem } from "./script.js";
       var p = {
@@ -137,7 +141,6 @@
           pog: 10000,
           has: 0,
         },
-        
       };
       $("#ht1").click(function () {
         if (p.h1 >= gens.ht1.price) {
@@ -216,16 +219,16 @@
           update();
         }
       });
-      p.h3pog = 0
-      var tritUpgrade = 1
+      p.h3pog = 0;
+      var tritUpgrade = 1;
       $("#3ht1").click(function () {
         if (p.h1 >= 10000) {
           p.h1 -= 10000;
           setInterval(() => {
-            p.h3pog += 0.1 * tritUpgrade
-            if(p.h3pog >= 1){
-              p.h3 += 1
-              p.h3pog -= 1
+            p.h3pog += 0.1 * tritUpgrade;
+            if (p.h3pog >= 1) {
+              p.h3 += 1;
+              p.h3pog -= 1;
             }
             update();
           }, 1000);
@@ -234,7 +237,7 @@
       $("#tritUpgrade").click(function () {
         if (p.he4 >= 1000) {
           p.he4 -= 1000;
-          tritUpgrade += 0.1
+          tritUpgrade += 0.1;
           update();
         }
       });
@@ -274,57 +277,57 @@
         }
 
         for (const key in g[1]) {
-          
           const generator = g[1][key];
-          if(generator.gives == "he4"){
-            for(let i = 0; i < generator.has; i++) {
-            gens[key].has++;
-            setInterval(() => {
-              p.he4 += generator.amount;
-              update();
-            }, 1000);
-          }
-          }else if(generator.gives == "li6" || generator.gives == "li7"){
-            for(let i = 0; i < generator.has; i++) {
-            gens[key].has++;
-            setInterval(() => {
-              var R = Math.random();
-              if (R <= EL.lithium.li6) {
-                p.li6 += generator.amount;
-              } else {
-                p.li7 += generator.amount;
-              }
-              update();
-            }, 1000);
-          }}else if(generator.gives == "h3"){
-            for(let i = 0; i < generator.has; i++) {
-            gens[key].has++;
-            setInterval(() => {
-              p.h3pog += 0.1 * tritUpgrade
-              if(p.h3pog >= 1){
-                p.h3 += 1
-                p.h3pog -= 1
-              }
-              update();
-            }, 1000);
-          }
-        }else{
-          for (let i = 0; i < generator.has; i++) {
-            gens[key].has++;
-            setInterval(() => {
-              var R = Math.random();
-              if (R <= EL.hydrogen.h1) {
-                p.h1 += generator.amount;
-              } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
-                p.h2 += generator.amount;
-              } else {
-                p.h3 += generator.amount;
-              }
-              update();
-            }, 1000);
+          if (generator.gives == "he4") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              setInterval(() => {
+                p.he4 += generator.amount;
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "li6" || generator.gives == "li7") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              setInterval(() => {
+                var R = Math.random();
+                if (R <= EL.lithium.li6) {
+                  p.li6 += generator.amount;
+                } else {
+                  p.li7 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "h3") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              setInterval(() => {
+                p.h3pog += 0.1 * tritUpgrade;
+                if (p.h3pog >= 1) {
+                  p.h3 += 1;
+                  p.h3pog -= 1;
+                }
+                update();
+              }, 1000);
+            }
+          } else {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              setInterval(() => {
+                var R = Math.random();
+                if (R <= EL.hydrogen.h1) {
+                  p.h1 += generator.amount;
+                } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+                  p.h2 += generator.amount;
+                } else {
+                  p.h3 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
           }
         }
-      }
         update();
       }
       $("#save").click(function () {

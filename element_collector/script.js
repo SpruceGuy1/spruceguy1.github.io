@@ -24,14 +24,36 @@ class Element {
 }
 
 class Isotope extends Element {
-  constructor(symbol, isotopes, rad, hl, product, reactions, ions, fusion, id, neutrons) {
+  constructor(
+    symbol,
+    isotopes,
+    rad,
+    hl,
+    product,
+    reactions,
+    ions,
+    fusion,
+    id,
+    neutrons,
+  ) {
     super(symbol, isotopes, rad, hl, product, reactions, ions, fusion, id);
-    console.log(hl)
+    console.log(hl);
     this.neutrons = neutrons;
   }
 }
 class Ion extends Element {
-  constructor(symbol, isotopes, rad, hl, product, reactions, ions, fusion, id, charge) {
+  constructor(
+    symbol,
+    isotopes,
+    rad,
+    hl,
+    product,
+    reactions,
+    ions,
+    fusion,
+    id,
+    charge,
+  ) {
     super(symbol, isotopes, rad, hl, product, reactions, ions, fusion, id);
     this.charge = charge;
   }
