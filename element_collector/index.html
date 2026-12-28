@@ -4,8 +4,10 @@
     <link rel="stylesheet" href="/style.css" />
     <title>Element Collector</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-        <script src="//cdn.jsdelivr.net/npm/eruda"></script>
-<script>eruda.init()</script>
+    <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <script>
+      eruda.init();
+    </script>
   </head>
   <body class="style3">
     <h1>Element Collector v1 Alpha</h1>
@@ -66,7 +68,7 @@
       };
       $("#ht1").click(function () {
         if (player.h1 >= gens.ht1.price) {
-          player.h1 -= gens.ht1.price
+          player.h1 -= gens.ht1.price;
           setInterval(() => {
             player.h1 += gens.ht1.amount;
             update();
