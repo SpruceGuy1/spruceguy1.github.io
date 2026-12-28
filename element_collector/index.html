@@ -69,20 +69,22 @@
     <button id="load">Load Exported Save</button>
     <div id="map">
       <figure>
-        <img src="/images/ec/lab.png">
+        <img src="/images/ec/lab.png" />
         <figcaption>Lab</figcaption>
       </figure>
       <figure>
-        <img id="openTrade" src="/images/koia/city-center.png">
+        <img id="openTrade" src="/images/koia/city-center.png" />
         <figcaption>Hydrogen Fuel Plant</figcaption>
       </figure>
     </div>
     <div id="tradeArea" hidden>
       <h2>Hydrogen Fuel Plant</h2>
       Exchange normal 1H for isotopes and upgrades.
-      <button id="1hto3h">Exchange 1H for 3H (1H4 -> 3H)</button> We buy hydrogen for tritium left as a byproduct of our fuel plant. <button id="acf1hto3h">Toggle auto-configuration</button><br>
+      <button id="1hto3h">Exchange 1H for 3H (1H4 -> 3H)</button> We buy
+      hydrogen for tritium left as a byproduct of our fuel plant.
+      <button id="acf1hto3h">Toggle auto-configuration</button><br />
       <button id="closeTrade">Close</button>
-      </div>
+    </div>
     <script type="module">
       import { Element, Isotope, Ion, chem } from "./script.js";
      // $("tradeArea").removeAtt("hidden");
@@ -158,7 +160,6 @@
           pog: 10000,
           has: 0,
         },
-
       };
       $("#ht1").click(function () {
         if (p.h1 >= gens.ht1.price) {
@@ -383,11 +384,11 @@
           update();
         }
       });
-      var isACF = false
-      var autoConfigInterval = null
+      var isACF = false;
+      var autoConfigInterval = null;
       $("#acf1hto3h").click(function () {
-        if(!isACF){
-          isACF = true
+        if (!isACF) {
+          isACF = true;
           autoConfigInterval = setInterval(() => {
             if (p.h1 >= 4 && h3stock > 0) {
               p.h1 -= 4;
@@ -396,9 +397,9 @@
               update();
             }
           }, 1000);
-        }else{
-          isACF = false
-          clearInterval(autoConfigInterval)
+        } else {
+          isACF = false;
+          clearInterval(autoConfigInterval);
         }
       });
       setInterval(()=>{
