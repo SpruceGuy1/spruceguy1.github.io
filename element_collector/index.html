@@ -79,10 +79,10 @@
           he3: 0.05,
           he4: 0.95,
         },
-        lithium:{
+        lithium: {
           li7: 0.925,
           li6: 0.075,
-        }
+        },
       };
 
       var gens = {
@@ -229,7 +229,7 @@
       function LocalLoad() {
         var pr = prompt("Enter your data");
         var g = JSON.parse(atob(pr));
-        for(const key in g[0]) {
+        for (const key in g[0]) {
           if (g[0].hasOwnProperty(key)) {
             p[key] = g[0][key];
           }
