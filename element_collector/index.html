@@ -35,6 +35,8 @@
         </button>
       </li>
     </ul>
+    <button onclick="LocalSave()">Export Save (copy this data)</button>
+    <button onclick="LocalLoad()">Load Exported Save</button>
     <script src="script.js"></script>
     <script type="module">
       //import {Element, Isotope, Ion, chem} from "./script.js"
@@ -65,6 +67,7 @@
           cost: chem.h1,
           price: 10,
           pog: 10,
+          has:0
         },
         ht2: {
           name: "Tier II Hydrogen generator",
@@ -73,6 +76,7 @@
           cost: chem.h1,
           price: 25,
           pog: 25,
+          has:0
         },
         het1: {
           name: "Tier I Helium generator",
@@ -81,12 +85,14 @@
           cost: chem.h1,
           price: 500,
           pog: 500,
+          has:0
         },
       };
       $("#ht1").click(function () {
         if (p.h1 >= gens.ht1.price) {
           p.h1 -= gens.ht1.price;
-          setInterval(() => {
+          gens.ht1.has++
+        ints.push(setInterval(() => {
             var R = Math.random();
             if (R <= EL.hydrogen.h1) {
               p.h1 += gens.ht1.amount;
@@ -96,18 +102,47 @@
               p.h3 += gens.ht1.amount;
             }
             update();
-          }, 1000);
+          }, 1000))
           gens.ht1.pog *= 1.1;
           gens.ht1.price = Math.round(gens.ht1.pog);
           update();
         }
       });
+      $("#ht2").click(function(){
+        if (p.h1 >= gens.ht2.price) {
+          p.h1 -= gens.ht2.price;
+          gens.ht2.has++
+          setInterval(() => {
+            var R = Math.random();
+            if (R <= EL.hydrogen.h1) {
+              p.h1 += gens.ht2.amount;
+            } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+              p.h2 += gens.ht2.amount;
+            } else {
+              p.h3 += gens.ht2.amount;
+            }
+            update();
+          }, 1000)
+          gens.ht2.pog *= 1.2;
+          gens.ht2.price = Math.round(gens.ht2.pog);
+          update();
+        }
+      })
       function update() {
         $("#h1").text(p.h1);
         $("#h2").text(p.h2);
         $("#h3").text(p.h3);
 
         $("#ht1p").text(gens.ht1.price);
+      }
+      function LocalSave(){
+        alert(JSON.atob(JSON.stringify([p, gens])))
+      }
+      function LocalLoad(){
+        var pr = prompt("Enter your data")
+        var g = JSON.parse(JSON.btoa(pr))
+        p = g[0]
+        gens = g[1]
       }
     </script>
   </body>
