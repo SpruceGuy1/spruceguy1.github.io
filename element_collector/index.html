@@ -234,11 +234,12 @@
             p[key] = g[0][key];
           }
         }
-        gens = g[1];
-        for (const key in gens) {
-          if (gens.hasOwnProperty(key)) {
-            const generator = gens[key];
+        
+        for (const key in g[1]) {
+        
+            const generator = g[1][key];
             for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
               setInterval(() => {
                 var R = Math.random();
                 if (R <= EL.hydrogen.h1) {
@@ -250,7 +251,7 @@
                 }
                 update();
               }, 1000);
-            }
+            
           }
         }
         update();
