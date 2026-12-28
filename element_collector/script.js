@@ -24,14 +24,15 @@ class Element {
 }
 
 class Isotope extends Element {
-  constructor(symbol, rad, hl, product, reactions, ions, fusion, id, neutrons) {
-    super(symbol, rad, hl, product, reactions, ions, fusion, id);
+  constructor(symbol, isotopes, rad, hl, product, reactions, ions, fusion, id, neutrons) {
+    super(symbol, isotopes, rad, hl, product, reactions, ions, fusion, id);
+    console.log(hl)
     this.neutrons = neutrons;
   }
 }
 class Ion extends Element {
-  constructor(symbol, rad, hl, product, reactions, ions, fusion, id, charge) {
-    super(symbol, rad, hl, product, reactions, ions, fusion, id);
+  constructor(symbol, isotopes, rad, hl, product, reactions, ions, fusion, id, charge) {
+    super(symbol, isotopes, rad, hl, product, reactions, ions, fusion, id);
     this.charge = charge;
   }
 }
@@ -62,6 +63,7 @@ Object.assign(chem, {
   ),
   h_2: new Isotope(
     "2H",
+    null,
     false,
     Infinity,
     undefined,
@@ -73,6 +75,7 @@ Object.assign(chem, {
   ),
   he_3: new Isotope(
     "3He",
+    null,
     false,
     Infinity,
     undefined,
@@ -99,9 +102,10 @@ Object.assign(chem, {
 });
 chem.h_3 = new Isotope(
   "3H",
+  null,
   true,
   388523520,
-  [chem.he_3, chem.sub.elec, chem.sub.elec_neut],
+  [chem.he_3, chem.sub.elec, chem.sub.elec_neut, "TEST"],
   [],
   {},
   "3h",
