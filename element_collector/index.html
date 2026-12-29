@@ -513,7 +513,7 @@
       function renderAchievements() {
         $("#ec-sidebar").html("<h2>Achievements</h2>");
         for (const key in p.achievements) {
-          if (p.achievements[key] && !renderedAchievements[key]) {
+          if (p.achievements[key]) {
             var na = names[key];
             if (typeof na === "function") {
               na = na(p.achievements[key]);
