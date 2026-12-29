@@ -291,7 +291,7 @@
       var tritUpgrade = 1;
       $("#3ht1").click(function () {
         if (p.h1 >= 10000) {
-          gens.trt1.has++
+          gens.trt1.has++;
           p.h1 -= 10000;
           setInterval(() => {
             p.h3pog += 0.1 * tritUpgrade;
@@ -363,13 +363,13 @@
         gens = g[1];
       }*/
       function LocalSave() {
-        p.tritUpgrade = tritUpgrade
+        p.tritUpgrade = tritUpgrade;
         alert(btoa(JSON.stringify([p, gens])));
       }
       function LocalLoad() {
         var pr = prompt("Enter your data");
         var g = JSON.parse(atob(pr));
-        tritUpgrade = g[0].tritUpgrade || 0
+        tritUpgrade = g[0].tritUpgrade || 0;
         for (const key in g[0]) {
           if (g[0].hasOwnProperty(key)) {
             p[key] = g[0][key];
@@ -378,17 +378,16 @@
 
         for (const key in g[1]) {
           const generator = g[1][key];
-          gens[key].price = generator.price
+          gens[key].price = generator.price;
           if (generator.gives == "he4") {
             for (let i = 0; i < generator.has; i++) {
               gens[key].has++;
               setInterval(() => {
-                
-                var R = Math.random()
-                if(R<EL.helium.he4){
-                  p.he4+= generator.amount
-                }else{
-                  p.he3+=generator.amount
+                var R = Math.random();
+                if (R < EL.helium.he4) {
+                  p.he4 += generator.amount;
+                } else {
+                  p.he3 += generator.amount;
                 }
                 update();
               }, 1000);
@@ -447,13 +446,12 @@
         if (p.h3) {
           var halflife = chem.h_3.hl;
           var decayRate = Math.log(2) / halflife;
-          var decayedAmount = p.h3 * decayRate
-          if(p.he3pog == undefined) p.he3pog = p.he3
-            p.h3pog -= decayedAmount;
-            p.he3pog += decayedAmount;
-          p.h3 = Math.floor(p.h3pog)
-          p.he3 = Math.floor(p.he3pog)
-  
+          var decayedAmount = p.h3 * decayRate;
+          if (p.he3pog == undefined) p.he3pog = p.he3;
+          p.h3pog -= decayedAmount;
+          p.he3pog += decayedAmount;
+          p.h3 = Math.floor(p.h3pog);
+          p.he3 = Math.floor(p.he3pog);
         }
         update();
       }, 1000);
