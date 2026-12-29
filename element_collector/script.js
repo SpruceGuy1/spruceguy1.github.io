@@ -127,6 +127,7 @@ chem.h_3 = new Isotope(
   null,
   true,
   388523520,
+  //1, // setting to 1sec for test
   [chem.he_3, chem.sub.elec, chem.sub.elec_neut, "TEST"],
   [],
   {},
