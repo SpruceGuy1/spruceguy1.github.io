@@ -130,6 +130,7 @@ chem.h_3 = new Isotope(
   [chem.he_3, chem.sub.elec, chem.sub.elec_neut, "TEST"],
   [],
   {},
+  {},
   "3h",
   2,
 );
