@@ -67,13 +67,12 @@
       </li>
       <li>
         <button id="tritUpgrade">
-          Upgrade Tritium Generator by a +0.1 multiplier for 1000 4He (current multiplier: <span id="tritUpgradeMultiplier">1</span>)
+          Upgrade Tritium Generator by a +0.1 multiplier for 1000 4He (current
+          multiplier: <span id="tritUpgradeMultiplier">1</span>)
         </button>
       </li>
       <li>
-        <button id="reactor">
-          Make a chemical reactor for 100 3He
-        </button>
+        <button id="reactor">Make a chemical reactor for 100 3He</button>
       </li>
     </ul>
     <button id="save">Export Save (copy this data)</button>
@@ -98,10 +97,12 @@
     </div>
     <div id="reactorArea" hidden>
       <h2>Chemical Reactor</h2>
-      This reactor allows you to combine elements, molecules, and ions to get new molecules. In order to do fusion or fission, you must get the Nuclear Reactor.
+      This reactor allows you to combine elements, molecules, and ions to get
+      new molecules. In order to do fusion or fission, you must get the Nuclear
+      Reactor.
       <div id="reactions">
         <!-- When a reaction is unlocked, a button will show here-->
-         <button id="dihydrogen">1H + 1H -> 1H2 (hydrogen gas)</button>
+        <button id="dihydrogen">1H + 1H -> 1H2 (hydrogen gas)</button>
       </div>
       <button id="closeReactor">Close</button>
     </div>
@@ -126,23 +127,23 @@
           O2: 0,
         },
         hasReactor: false,
-        reactions:{
-          dihydrogen:true,
-          water:false,
-          dioxygen:false,
+        reactions: {
+          dihydrogen: true,
+          water: false,
+          dioxygen: false,
         },
-        achievements:{
-          chemist:true,
-          hgen:false,
-          hydrogen:0,
-          tierUp:false,
-          helium:0,
-          radio:false,
-          lithium:0,
-          gettingAnUpgrade:false,
-          reactor:false,
-          dontBurnHydrogen:false,
-        }
+        achievements: {
+          chemist: true,
+          hgen: false,
+          hydrogen: 0,
+          tierUp: false,
+          helium: 0,
+          radio: false,
+          lithium: 0,
+          gettingAnUpgrade: false,
+          reactor: false,
+          dontBurnHydrogen: false,
+        },
       };
       var EL = {
         hydrogen: {
@@ -306,14 +307,14 @@
           update();
         }
       });
-      
+
       $("#reactor").click(function () {
         if (p.he3 >= 100 && !p.hasReactor) {
           p.he3 -= 100;
           $("#reactorArea").removeAttr("hidden");
           p.hasReactor = true;
           $(this).text("Open Chemical Reactor");
-        }else if (p.hasReactor) {
+        } else if (p.hasReactor) {
           $("#reactorArea").removeAttr("hidden");
         }
       });
@@ -325,8 +326,8 @@
         if (p.h1 >= 2) {
           p.h1 -= 2;
           // Add 1H2 to inventory (not implemented yet)
-          p.molecules.H2++
-          update()
+          p.molecules.H2++;
+          update();
         }
       });
       function update() {
@@ -340,7 +341,7 @@
         $("#lit1p").text(gens.lit1.price);
         $("#3ht1p").text(gens.trt1.price);
         $("#tritUpgradeMultiplier").text(tritUpgrade.toFixed(1));
-      
+
         $("#ht1p").text(gens.ht1.price);
         $("#ht2p").text(gens.ht2.price);
         $("#het1p").text(gens.het1.price);
@@ -440,7 +441,6 @@
             p.h3 -= decayedAmount;
             p.he3 += decayedAmount;
           }
-          
         }
         update();
       }, 1000);
@@ -482,39 +482,45 @@
         h3stock = 20;
       }, 30000);
       var renderedAchievements = {
-        chemist:true,
-        hgen:false,
-        hydrogen:false,
-        tierUp:false,
+        chemist: true,
+        hgen: false,
+        hydrogen: false,
+        tierUp: false,
 
-        helium:false,
-        radio:false,
-        lithium:false,
-        gettingAnUpgrade:false,
-        reactor:false,
-        dontBurnHydrogen:false,
-      }
+        helium: false,
+        radio: false,
+        lithium: false,
+        gettingAnUpgrade: false,
+        reactor: false,
+        dontBurnHydrogen: false,
+      };
       const names = {
-        chemist:"Chemist - start the game",
-        hgen:"Hydrogen Generator - get a tier I hydrogen generator",
-        hydrogen: level => "Hydrogen " + level + " - collect a certain amount of hydrogen",
-        tierUp:"Tier Up - Get a tier II hydrogen generator",
-        helium: level => "Helium " + level + " - collect a certain amount of helium",
-        radio:"Radioactive - get a radioactive isotope",
-        lithium: level => "Lithium " + level + " - collect a certain amount of lithium",
-        gettingAnUpgrade:"Getting an Upgrade - upgrade your tritium generator",
-        reactor:"Reactor - build a reactor",
-        dontBurnHydrogen:"Don't Burn Hydrogen - react H2 and O2 for an explodive surprise! ",
-      }
-      function renderAchievements(){
-$("#ec-sidebar").html("<h2>Achievements</h2>");
-        for( const key in p.achievements){
-          if(p.achievements[key] && !renderedAchievements[key]){
+        chemist: "Chemist - start the game",
+        hgen: "Hydrogen Generator - get a tier I hydrogen generator",
+        hydrogen: (level) =>
+          "Hydrogen " + level + " - collect a certain amount of hydrogen",
+        tierUp: "Tier Up - Get a tier II hydrogen generator",
+        helium: (level) =>
+          "Helium " + level + " - collect a certain amount of helium",
+        radio: "Radioactive - get a radioactive isotope",
+        lithium: (level) =>
+          "Lithium " + level + " - collect a certain amount of lithium",
+        gettingAnUpgrade: "Getting an Upgrade - upgrade your tritium generator",
+        reactor: "Reactor - build a reactor",
+        dontBurnHydrogen:
+          "Don't Burn Hydrogen - react H2 and O2 for an explodive surprise! ",
+      };
+      function renderAchievements() {
+        $("#ec-sidebar").html("<h2>Achievements</h2>");
+        for (const key in p.achievements) {
+          if (p.achievements[key] && !renderedAchievements[key]) {
             var na = names[key];
-            if(typeof na === "function"){
+            if (typeof na === "function") {
               na = na(p.achievements[key]);
             }
-            $("#ec-sidebar").append("<img src='/mmorg/trophy.png'/><p>"+na+"</p>");
+            $("#ec-sidebar").append(
+              "<img src='/mmorg/trophy.png'/><p>" + na + "</p>",
+            );
             renderedAchievements[key] = true;
           }
         }
