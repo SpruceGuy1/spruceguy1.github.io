@@ -314,7 +314,7 @@
       $("#3ht1").click(function () {
         if (p.h1 >= 10000) {
           gens.trt1.has++;
-          trps+=0.1
+          trps += 0.1;
           p.h1 -= 10000;
           setInterval(() => {
             p.h3pog += 0.1 * tritUpgrade;
@@ -338,7 +338,7 @@
       $("#reactor").click(function () {
         if (p.he3 >= 100 && !p.hasReactor) {
           p.he3 -= 100;
-          p.h3pog -= 100
+          p.h3pog -= 100;
           $("#reactorArea").removeAttr("hidden");
           p.hasReactor = true;
           $(this).text("Open Chemical Reactor");
@@ -408,21 +408,21 @@
           }
         }
         const nonnegative = (value) =>
-  Number.isFinite(value) ? Math.max(0, value) : 0;
+          Number.isFinite(value) ? Math.max(0, value) : 0;
 
-p.h3 = Math.floor(nonnegative(g[0].h3));
-p.he3 = Math.floor(nonnegative(g[0].he3));
-p.h3pog = nonnegative(g[0].h3pog);
+        p.h3 = Math.floor(nonnegative(g[0].h3));
+        p.he3 = Math.floor(nonnegative(g[0].he3));
+        p.h3pog = nonnegative(g[0].h3pog);
 
-const savedDecay = nonnegative(g[0].h3DecayRemainder);
-p.h3DecayRemainder = savedDecay < 1 && p.h3 > 0 ? savedDecay : 0;
+        const savedDecay = nonnegative(g[0].h3DecayRemainder);
+        p.h3DecayRemainder = savedDecay < 1 && p.h3 > 0 ? savedDecay : 0;
         for (const key in g[1]) {
           const generator = g[1][key];
           gens[key].price = generator.price;
           if (generator.gives == "he4") {
             for (let i = 0; i < generator.has; i++) {
               gens[key].has++;
-                              heps += generator.amount
+              heps += generator.amount;
 
               setInterval(() => {
                 var R = Math.random();
@@ -430,7 +430,7 @@ p.h3DecayRemainder = savedDecay < 1 && p.h3 > 0 ? savedDecay : 0;
                   p.he4 += generator.amount;
                 } else {
                   p.he3 += generator.amount;
-                  p.he3pog += generator.amount
+                  p.he3pog += generator.amount;
                 }
                 update();
               }, 1000);
@@ -438,7 +438,7 @@ p.h3DecayRemainder = savedDecay < 1 && p.h3 > 0 ? savedDecay : 0;
           } else if (generator.gives == "li6" || generator.gives == "li7") {
             for (let i = 0; i < generator.has; i++) {
               gens[key].has++;
-              lips += generator.amount
+              lips += generator.amount;
               setInterval(() => {
                 var R = Math.random();
                 if (R <= EL.lithium.li6) {
@@ -452,7 +452,7 @@ p.h3DecayRemainder = savedDecay < 1 && p.h3 > 0 ? savedDecay : 0;
           } else if (generator.gives == "h3") {
             for (let i = 0; i < generator.has; i++) {
               gens[key].has++;
-              trps += generator.amount
+              trps += generator.amount;
               setInterval(() => {
                 p.h3pog += 0.1 * tritUpgrade;
                 if (p.h3pog >= 1) {
@@ -465,7 +465,7 @@ p.h3DecayRemainder = savedDecay < 1 && p.h3 > 0 ? savedDecay : 0;
           } else {
             for (let i = 0; i < generator.has; i++) {
               gens[key].has++;
-              hps += generator.amount
+              hps += generator.amount;
               setInterval(() => {
                 var R = Math.random();
                 if (R <= EL.hydrogen.h1) {
@@ -502,23 +502,23 @@ p.h3DecayRemainder = savedDecay < 1 && p.h3 > 0 ? savedDecay : 0;
         update();
       }, 1000);*/
       setInterval(() => {
-  if (p.h3 > 0) {
-    // Expected fraction that decays during one second.
-    const fraction = -Math.expm1(-Math.LN2 / chem.h_3.hl);
-    p.h3DecayRemainder += p.h3 * fraction;
+        if (p.h3 > 0) {
+          // Expected fraction that decays during one second.
+          const fraction = -Math.expm1(-Math.LN2 / chem.h_3.hl);
+          p.h3DecayRemainder += p.h3 * fraction;
 
-    const decayed = Math.min(p.h3, Math.floor(p.h3DecayRemainder));
-    p.h3DecayRemainder -= decayed;
-    p.h3 -= decayed;
-    p.he3 += decayed;
-  }
+          const decayed = Math.min(p.h3, Math.floor(p.h3DecayRemainder));
+          p.h3DecayRemainder -= decayed;
+          p.h3 -= decayed;
+          p.he3 += decayed;
+        }
 
-  if (p.h3 === 0) {
-    p.h3DecayRemainder = 0;
-  }
+        if (p.h3 === 0) {
+          p.h3DecayRemainder = 0;
+        }
 
-  update();
-}, 1000);
+        update();
+      }, 1000);
       $("#openTrade").click(function () {
         $("tradeArea").removeAttr("hidden");
         $("#tradeArea").show();
