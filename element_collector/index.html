@@ -111,8 +111,8 @@
     </div>
     <script type="module">
       import { Element, Isotope, Ion, chem } from "./script.js";
-      import {addFrame} from "/modules/general/messages.js"
-      $("body").append(addFrame())
+      import { addFrame } from "/modules/general/messages.js";
+      $("body").append(addFrame());
       // $("tradeArea").removeAtt("hidden");
       var h3stock = 20;
       var p = {
@@ -367,7 +367,7 @@
       function LocalSave() {
         p.tritUpgrade = tritUpgrade;
         alert(btoa(JSON.stringify([p, gens])));
-        $("#sd").text(btoa(JSON.stringify([p,gens])))
+        $("#sd").text(btoa(JSON.stringify([p, gens])));
       }
       function LocalLoad() {
         var pr = prompt("Enter your data");
