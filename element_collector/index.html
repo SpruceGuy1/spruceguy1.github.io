@@ -512,25 +512,28 @@
       };
       const conditions = {
         chemist: true,
-        hgen:  gens.ht1.has > 0,
-        hydrogen: (level) => p.h1 >= 10**level,
+        hgen: gens.ht1.has > 0,
+        hydrogen: (level) => p.h1 >= 10 ** level,
         tierUp: gens.ht2.has > 0,
-        helium: (level) => p.he4 >= 10**level,
+        helium: (level) => p.he4 >= 10 ** level,
         radio: p.h3 > 0,
-        lithium: (level) => p.li7 >= 10**level,
+        lithium: (level) => p.li7 >= 10 ** level,
         gettingAnUpgrade: tritUpgrade > 1,
         reactor: p.hasReactor,
         dontBurnHydrogen: p.molecules.H2O > 0, // 2(H2) + O2 -> 2(H2O) and explodes
-      }
+      };
       function renderAchievements() {
         $("#ec-sidebar").html("<h2>Achievements</h2>");
         for (const key in p.achievements) {
-          var co = typeof conditions[key] == "function" ? conditions[key](p.achievements[key]+1) : conditions[key]
-          if(co){
-            if(typeof conditions[key] == "function"){
-              p.achievements[key] ++
-            }else{
-              p.achievements[key] = true
+          var co =
+            typeof conditions[key] == "function"
+              ? conditions[key](p.achievements[key] + 1)
+              : conditions[key];
+          if (co) {
+            if (typeof conditions[key] == "function") {
+              p.achievements[key]++;
+            } else {
+              p.achievements[key] = true;
             }
           }
           if (p.achievements[key]) {
