@@ -38,6 +38,17 @@
   H2O (Water): <span id="mol-h2o">0</span>
   O2 (Oxygen Gas): <span id="mol-o2">0</span>
 </details>
+<details>
+  
+  <summary>Stats</summary>
+  H generators making <span id="hps">0</span> a second
+  He generators making <span id="heps">0</span> a second
+  Li generators making <span id="lips">0</span> a second
+  3H generators making <span id="trps">0</span> a second
+  Actual 3He: <span id="he3pog">0</span>
+  Actual 3H: <span id="h3pog">0</span>
+
+</details>
   </pre>
     <ul>
       <li>
@@ -115,6 +126,10 @@
       $("body").append(addFrame());
       // $("tradeArea").removeAtt("hidden");
       var h3stock = 20;
+      var hps = 0
+      var heps = 0
+      var lips = 0
+      var trps = 0
       var p = {
         h1: 10,
         h2: 0,
@@ -215,8 +230,9 @@
         if (p.h1 >= gens.ht1.price) {
           p.h1 -= gens.ht1.price;
           gens.ht1.has++;
+          hps += gens.ht1.amount
 
-          (setInterval(() => {
+          setInterval(() => {
             var R = Math.random();
             if (R <= EL.hydrogen.h1) {
               p.h1 += gens.ht1.amount;
@@ -226,8 +242,8 @@
               p.h3 += gens.ht1.amount;
             }
             update();
-          }, 1000),
-            (gens.ht1.pog *= 1.1));
+          }, 1000)
+            gens.ht1.pog *= 1.1
           gens.ht1.price = Math.round(gens.ht1.pog);
           update();
         }
@@ -236,6 +252,7 @@
         if (p.h1 >= gens.ht2.price) {
           p.h1 -= gens.ht2.price;
           gens.ht2.has++;
+          hps += gens.ht2.amount
           setInterval(() => {
             var R = Math.random();
             if (R <= EL.hydrogen.h1) {
@@ -256,6 +273,7 @@
         if (p.h1 >= gens.het1.price) {
           p.h1 -= gens.het1.price;
           gens.het1.has++;
+          heps += gens.het1.amount
           setInterval(() => {
             var R = Math.random();
             if (R <= EL.helium.he3) {
@@ -275,6 +293,7 @@
         if (p.h1 >= gens.lit1.price) {
           p.h1 -= gens.lit1.price;
           gens.lit1.has++;
+          lips += gens.lit1.amount
           setInterval(() => {
             var R = Math.random();
             if (R <= EL.lithium.li6) {
@@ -309,6 +328,7 @@
         if (p.he4 >= 1000) {
           p.he4 -= 1000;
           tritUpgrade += 0.1;
+          trps = tritUpgrade * 0.1 * gens.trt1.has
           update();
         }
       });
@@ -353,6 +373,12 @@
         $("#mol-h2").text(p.molecules?.H2 || 0);
         $("#mol-h2o").text(p.molecules?.H2O || 0);
         $("#mol-o2").text(p.molecules?.O2 || 0);
+        $("#hps").text(hps)
+        $("#heps").text(heps)
+        $("#lips").text(lips)
+        $("#trps").text(trps)
+        $("#h3pog").text(p.h3pog)
+        $("#he3pog").text(p.he3pog)
         renderAchievements();
       }
       /*function LocalSave() {
