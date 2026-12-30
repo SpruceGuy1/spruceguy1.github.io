@@ -63,9 +63,9 @@ var chem = {
     H2: {
       //not ready
     },
-    BeO:{
-      common_name: "Bromellite"
-    }
+    BeO: {
+      common_name: "Bromellite",
+    },
   },
   ions: {},
   sub: {},
@@ -126,7 +126,6 @@ Object.assign(chem, {
     {},
     "4he",
   ),
-
 });
 chem.h_3 = new Isotope(
   "3H",
@@ -141,13 +140,27 @@ chem.h_3 = new Isotope(
   "3h",
   2,
 );
-chem.be_8 = new Isotope("8Be", [], true, 8.19 * 10 ** -17, [chem.he_4, chem.he_4], [], {}, {
-  input: ["selfisotope", chem.he_4],
-  output: chem.c_12,
-})
-chem.be_9 = new Element("9Be", [chem.be_8, "selfisotope"], false, Infinity, undefined, [
-  {reactants:["selfisotope", chem.o_16], product: chem.molecules.BeO}
-] )
+chem.be_8 = new Isotope(
+  "8Be",
+  [],
+  true,
+  8.19 * 10 ** -17,
+  [chem.he_4, chem.he_4],
+  [],
+  {},
+  {
+    input: ["selfisotope", chem.he_4],
+    output: chem.c_12,
+  },
+);
+chem.be_9 = new Element(
+  "9Be",
+  [chem.be_8, "selfisotope"],
+  false,
+  Infinity,
+  undefined,
+  [{ reactants: ["selfisotope", chem.o_16], product: chem.molecules.BeO }],
+);
 export { Element, Isotope, Ion, chem };
 
 /* example reactant for Element.reactWith() method:

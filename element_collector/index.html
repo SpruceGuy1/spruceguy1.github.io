@@ -78,7 +78,9 @@
         </button>
       </li>
       <li>
-        <button id="ht3">Buy a Tier III Hydrogen Generator for <span id="ht3p">625</span> 1H</button>
+        <button id="ht3">
+          Buy a Tier III Hydrogen Generator for <span id="ht3p">625</span> 1H
+        </button>
       </li>
       <li>
         <button id="lit1">
@@ -100,12 +102,15 @@
         <button id="reactor">Make a chemical reactor for 100 3He</button>
       </li>
       <li>
-        <button id="bet1">Buy a Tier 1 Beryllium generator for <span id="bet1p">100000</span> 1H</button>
+        <button id="bet1">
+          Buy a Tier 1 Beryllium generator for <span id="bet1p">100000</span> 1H
+        </button>
       </li>
       <li>
-                <button id="bt1">Buy a Tier I Boron generator for <span id="bt1p">200000</span> 1H</button>
-
-    </li>
+        <button id="bt1">
+          Buy a Tier I Boron generator for <span id="bt1p">200000</span> 1H
+        </button>
+      </li>
     </ul>
     <button id="save">Export Save (copy this data)</button>
     <button id="load">Load Exported Save</button><span id="sd"></span>
@@ -163,11 +168,11 @@
         he4: 0,
         li6: 0,
         li7: 0,
-        be8:0,
-        be8DecayRemainder:0,
-        be9:0,
-        b10:0,
-        b11:0,
+        be8: 0,
+        be8DecayRemainder: 0,
+        be9: 0,
+        b10: 0,
+        b11: 0,
         molecules: {
           H2: 0,
           H2O: 0,
@@ -208,15 +213,14 @@
           li7: 0.925,
           li6: 0.075,
         },
-        beryllium:{
-          be8:0.01,
-          be9:0.99,
-         
+        beryllium: {
+          be8: 0.01,
+          be9: 0.99,
         },
-        boron:{
+        boron: {
           b10: 0.01,
           b11: 0.99,
-        }
+        },
       };
 
       var gens = {
@@ -238,13 +242,13 @@
           pog: 25,
           has: 0,
         },
-        ht3:{
-          name:"Tier III Hydrogen generator",
-          gives:"h1",
-          amount:125,
-          price:625,
-          pog:625,
-          has:0,
+        ht3: {
+          name: "Tier III Hydrogen generator",
+          gives: "h1",
+          amount: 125,
+          price: 625,
+          pog: 625,
+          has: 0,
         },
         het1: {
           name: "Tier I Helium generator",
@@ -273,13 +277,22 @@
           pog: 10000,
           has: 0,
         },
-        bet1:{
-          name: "Tier I Beryllium generator", gives:"be9", amount:1, price:100000, pog:100000, has:0
+        bet1: {
+          name: "Tier I Beryllium generator",
+          gives: "be9",
+          amount: 1,
+          price: 100000,
+          pog: 100000,
+          has: 0,
         },
-        bt1:{
-          name: "Tier I Boron generator", gives:"b11", amount:1, price:200000, pog:100000, has:0
-
-        }
+        bt1: {
+          name: "Tier I Boron generator",
+          gives: "b11",
+          amount: 1,
+          price: 200000,
+          pog: 100000,
+          has: 0,
+        },
       };
       $("#ht1").click(function () {
         if (p.h1 >= gens.ht1.price) {
@@ -380,9 +393,53 @@
           }, 1000);
         }
       });
-      $("#bet1").click(()=>{if(p.h1>=100000){gens.bet1.has++;beps+=1;p.h1-=100000;setInterval(()=>{var R = Math.random(); if(R < El.beryllium.be9){p.be9++}else{p.be8++}},1000)}})
-    $("#bt1").click(()=>{if(p.h1>=200000){gens.bet1.has++;bps+=1;p.h1-=200000;setInterval(()=>{var R = Math.random(); if(R < El.boron.b11){p.b11++}else{p.b10++}},1000)}})
-    $("#ht3").click(()=>{if(p.h1>=625){gens.ht3.has++;hps+=150;p.h1-=625;setInterval(()=>{var R = Math.random(); if(R < El.hydrogen.h1){p.h1+=125}else if(R < El.hydrogen.h1 + EL.hydrogen.h2){p.h2++}else{p.h3++}},1000)}})
+      $("#bet1").click(() => {
+        if (p.h1 >= 100000) {
+          gens.bet1.has++;
+          beps += 1;
+          p.h1 -= 100000;
+          setInterval(() => {
+            var R = Math.random();
+            if (R < El.beryllium.be9) {
+              p.be9++;
+            } else {
+              p.be8++;
+            }
+          }, 1000);
+        }
+      });
+      $("#bt1").click(() => {
+        if (p.h1 >= 200000) {
+          gens.bet1.has++;
+          bps += 1;
+          p.h1 -= 200000;
+          setInterval(() => {
+            var R = Math.random();
+            if (R < El.boron.b11) {
+              p.b11++;
+            } else {
+              p.b10++;
+            }
+          }, 1000);
+        }
+      });
+      $("#ht3").click(() => {
+        if (p.h1 >= 625) {
+          gens.ht3.has++;
+          hps += 150;
+          p.h1 -= 625;
+          setInterval(() => {
+            var R = Math.random();
+            if (R < El.hydrogen.h1) {
+              p.h1 += 125;
+            } else if (R < El.hydrogen.h1 + EL.hydrogen.h2) {
+              p.h2++;
+            } else {
+              p.h3++;
+            }
+          }, 1000);
+        }
+      });
 
       $("#tritUpgrade").click(function () {
         if (p.he4 >= 1000) {
@@ -416,7 +473,7 @@
           update();
         }
       });
-      
+
       function update() {
         $("#h1").text(p.h1);
         $("#h2").text(p.h2);
@@ -431,7 +488,7 @@
 
         $("#ht1p").text(gens.ht1.price);
         $("#ht2p").text(gens.ht2.price);
-        $("#ht3p").text(gens.ht3.price)
+        $("#ht3p").text(gens.ht3.price);
         $("#het1p").text(gens.het1.price);
         $("#mol-h2").text(p.molecules?.H2 || 0);
         $("#mol-h2o").text(p.molecules?.H2O || 0);
@@ -442,14 +499,14 @@
         $("#trps").text(trps);
         $("#h3pog").text(p.h3pog);
         $("#he3pog").text(p.he3pog);
-        $("#beps").text(beps)
-        $("#be8").text(p.be8)
-        $("#be9").text(p.be9)
-        
-        $("#b10").text(p.b10)
-        $("#b11").text(p.b11)
-        $("#bps").text(bps)
-        
+        $("#beps").text(beps);
+        $("#be8").text(p.be8);
+        $("#be9").text(p.be9);
+
+        $("#b10").text(p.b10);
+        $("#b11").text(p.b11);
+        $("#bps").text(bps);
+
         renderAchievements();
       }
       /*function LocalSave() {
@@ -530,11 +587,35 @@
                 update();
               }, 1000);
             }
-          } 
-          else if(generator.gives=="be9"){for(let i=0;i<generator.has;i++){gens[key].has++;beps += generator.amount; setInterval(()=>{var R = Math.random(); if(R<EL.beryllium.be9){p.be9+= generator.amount}else{p.be8 += generator.amount}; update()}, 1000)}}
-          else if(generator.gives=="b11"){for(let i=0;i<generator.has;i++){gens[key].has++;bps += generator.amount; setInterval(()=>{var R = Math.random(); if(R<EL.boron.b11){p.b11+= generator.amount}else{p.b10 += generator.amount}; update()}, 1000)}}
-          
-          else{
+          } else if (generator.gives == "be9") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              beps += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R < EL.beryllium.be9) {
+                  p.be9 += generator.amount;
+                } else {
+                  p.be8 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "b11") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              bps += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R < EL.boron.b11) {
+                  p.b11 += generator.amount;
+                } else {
+                  p.b10 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else {
             for (let i = 0; i < generator.has; i++) {
               gens[key].has++;
               hps += generator.amount;
@@ -584,15 +665,13 @@
           p.h3 -= decayed;
           p.he3 += decayed;
         }
-        if(p.be8 > 0){
-          const fraction = -Math.expm1(-Math.LN2 / chem.be_8.hl)
-          p.be8DecayRemainder += p.h3*fraction
-          const decayed = Math.min(p.be8,Math.floor(p.be8DecayRemainder))
-          p.be8DecayRemainder -= decayed
-          p.be8 -= decayed
-          p.he4 += 2*decayed
-
-          
+        if (p.be8 > 0) {
+          const fraction = -Math.expm1(-Math.LN2 / chem.be_8.hl);
+          p.be8DecayRemainder += p.h3 * fraction;
+          const decayed = Math.min(p.be8, Math.floor(p.be8DecayRemainder));
+          p.be8DecayRemainder -= decayed;
+          p.be8 -= decayed;
+          p.he4 += 2 * decayed;
         }
 
         if (p.h3 === 0) {
@@ -666,9 +745,9 @@
         reactor: "Reactor - build a reactor",
         dontBurnHydrogen:
           "Don't Burn Hydrogen - react H2 and O2 for an explosive surprise! ",
-          beryllium:level=>`Beryllium ${level} - collect a certain amount of beryllium`,
-          boron:level=>`Boron ${level} - collect a certain amount of borom`,
-        
+        beryllium: (level) =>
+          `Beryllium ${level} - collect a certain amount of beryllium`,
+        boron: (level) => `Boron ${level} - collect a certain amount of borom`,
       };
       /*const conditions = {
         chemist: true,
@@ -695,7 +774,6 @@
         dontBurnHydrogen: () => p.molecules.H2O > 0,
         beryllium: (level) => p.be9 >= 10 ** level,
         boron: (level) => p.b11 >= 10 ** level,
-
       };
       function renderAchievements() {
         $("#ec-sidebar").html("<h2>Achievements</h2>");
