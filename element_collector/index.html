@@ -54,7 +54,7 @@
   3H generators making <span id="trps">0</span> a second
   Be generators making <span id="beps">0</span> a second
   B generators making <span id="bps">0</span> a second 
-
+  eV: <span id="ev">0</span>
   3He POG statistic: <span id="he3pog">0</span> 
   3H POG statistic: <span id="h3pog">0</span>
 
@@ -173,6 +173,7 @@
         be9: 0,
         b10: 0,
         b11: 0,
+        ev:0,
         molecules: {
           H2: 0,
           H2O: 0,
@@ -508,6 +509,7 @@
 
         $("#b10").text(p.b10);
         $("#b11").text(p.b11);
+        $("#ev").text(p.ev)
         $("#bps").text(bps);
       }
       /*function LocalSave() {
@@ -669,6 +671,7 @@
           p.h3DecayRemainder -= decayed;
           p.h3 -= decayed;
           p.he3 += decayed;
+          p.ev += 18600 * decayed
         }
         if (p.be8 > 0) {
           const fraction = -Math.expm1(-Math.LN2 / chem.be_8.hl);
@@ -677,6 +680,7 @@
           p.be8DecayRemainder -= decayed;
           p.be8 -= decayed;
           p.he4 += 2 * decayed;
+          p.ev += 91840 * decayed
         }
 
         if (p.h3 === 0) {
