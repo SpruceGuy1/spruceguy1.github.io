@@ -382,7 +382,7 @@
       $("#3ht1").click(function () {
         if (p.h1 >= 10000) {
           gens.trt1.has++;
-          trps = gens.trt1.has * 0.1 * tritUpgrade
+          trps = gens.trt1.has * 0.1 * tritUpgrade;
           p.h1 -= 10000;
           setInterval(() => {
             p.h3pog += 0.1 * tritUpgrade;
@@ -454,7 +454,7 @@
       $("#reactor").click(function () {
         if (p.he3 >= 100 && !p.hasReactor) {
           p.he3 -= 100;
-          
+
           $("#reactorArea").removeAttr("hidden");
           p.hasReactor = true;
           $(this).text("Open Chemical Reactor");
@@ -534,9 +534,9 @@
           }
         }
         p.achievements = {
-  ...defaultAchievements,
-  ...g[0].achievements,
-};
+          ...defaultAchievements,
+          ...g[0].achievements,
+        };
         const nonnegative = (value) =>
           Number.isFinite(value) ? Math.max(0, value) : 0;
 
@@ -582,7 +582,7 @@
           } else if (generator.gives == "h3") {
             for (let i = 0; i < generator.has; i++) {
               gens[key].has++;
-              trps = generator.has * 0.1 * tritUpgrade
+              trps = generator.has * 0.1 * tritUpgrade;
               setInterval(() => {
                 p.h3pog += 0.1 * tritUpgrade;
                 if (p.h3pog >= 1) {
