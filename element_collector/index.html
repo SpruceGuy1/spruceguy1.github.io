@@ -19,7 +19,7 @@
     </script>
   </head>
   <body class="style3">
-    <h1>Element Collector v1.2.03 Alpha</h1>
+    <h1>Element Collector v1.2.04 Alpha</h1>
     <h2>
       Based on
       <a href="https://angarg12.github.io/nucleogenesis/">Nucleogenesis</a>
@@ -280,7 +280,7 @@
               gens[key].pog = generator.pog;
               if (generator.gives == "he4") {
                 for (let i = 0; i < generator.has; i++) {
-                  gens[key].has++;
+                
                   heps += generator.amount;
 
                   setInterval(() => {
@@ -296,7 +296,8 @@
                 }
               } else if (generator.gives == "li6" || generator.gives == "li7") {
                 for (let i = 0; i < generator.has; i++) {
-                  gens[key].has++;
+                  
+
                   lips += generator.amount;
                   setInterval(() => {
                     var R = Math.random();
@@ -310,7 +311,7 @@
                 }
               } else if (generator.gives == "h3") {
                 for (let i = 0; i < generator.has; i++) {
-                  gens[key].has++;
+                  
                   trps = generator.has * 0.1 * tritUpgrade;
                   setInterval(() => {
                     p.h3pog += 0.1 * tritUpgrade;
@@ -323,7 +324,7 @@
                 }
               } else if (generator.gives == "be9") {
                 for (let i = 0; i < generator.has; i++) {
-                  gens[key].has++;
+                  
                   beps += generator.amount;
                   setInterval(() => {
                     var R = Math.random();
@@ -337,7 +338,7 @@
                 }
               } else if (generator.gives == "b11") {
                 for (let i = 0; i < generator.has; i++) {
-                  gens[key].has++;
+                  
                   bps += generator.amount;
                   setInterval(() => {
                     var R = Math.random();
@@ -351,7 +352,7 @@
                 }
               } else {
                 for (let i = 0; i < generator.has; i++) {
-                  gens[key].has++;
+                  
                   hps += generator.amount;
                   setInterval(() => {
                     var R = Math.random();
