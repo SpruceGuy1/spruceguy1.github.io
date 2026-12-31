@@ -425,10 +425,12 @@
         }
       });
       $("#ht3").click(() => {
-        if (p.h1 >= 625) {
+        if (p.h1 >= gens.ht3.price) {
           gens.ht3.has++;
           hps += 125;
-          p.h1 -= 625;
+          p.h1 -= gens.ht3.price;
+          gens.ht3.pog *= 1.1
+          gens.ht3.price = Math.floor(gens.ht3.pog)
           setInterval(() => {
             var R = Math.random();
             if (R < EL.hydrogen.h1) {
@@ -508,7 +510,6 @@
         $("#b11").text(p.b11);
         $("#bps").text(bps);
 
-        renderAchievements();
       }
       /*function LocalSave() {
         alert(JSON.atob(JSON.stringify([p, gens])));
@@ -806,6 +807,7 @@
           }
         }
       }
+      setInterval(renderAchievements, 5000)
     </script>
   </body>
 </html>
