@@ -19,7 +19,7 @@
     </script>
   </head>
   <body class="style3">
-    <h1>Element Collector v1.2 Alpha</h1>
+    <h1>Element Collector v1.2.01 Alpha</h1>
     <h2>
       Based on
       <a href="https://angarg12.github.io/nucleogenesis/">Nucleogenesis</a>
@@ -305,6 +305,13 @@
           }
           if (player[key]) {
             p[key] = player[key];
+          }
+        }
+      }
+      function fillGens(g){
+        for(let k in gens){
+          if(g[k]){
+            gens[k] = g[k]
           }
         }
       }
