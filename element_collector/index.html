@@ -429,8 +429,8 @@
           gens.ht3.has++;
           hps += 125;
           p.h1 -= gens.ht3.price;
-          gens.ht3.pog *= 1.1
-          gens.ht3.price = Math.floor(gens.ht3.pog)
+          gens.ht3.pog *= 1.1;
+          gens.ht3.price = Math.floor(gens.ht3.pog);
           setInterval(() => {
             var R = Math.random();
             if (R < EL.hydrogen.h1) {
@@ -509,7 +509,6 @@
         $("#b10").text(p.b10);
         $("#b11").text(p.b11);
         $("#bps").text(bps);
-
       }
       /*function LocalSave() {
         alert(JSON.atob(JSON.stringify([p, gens])));
@@ -807,7 +806,7 @@
           }
         }
       }
-      setInterval(renderAchievements, 5000)
+      setInterval(renderAchievements, 5000);
     </script>
   </body>
 </html>
