@@ -1,33 +1,148 @@
-<form id="login">      Login Email <input id="log-email" type="email" /> Password      <input type="password" id="log-pword" />      <input type="submit" />    </form>    <form id="register">      Register Email <input id="reg-email" type="email" /> Password      <input type="password" id="reg-pword" />     <input type="submit" />    </form>  <button id="save-btn" onclick="saveGameData()" disabled>Save Game</button> <button id="load-btn" onclick="loadGameData()" disabled>Load Game</button>
+<form id="login">
+  Login Email <input id="log-email" type="email" /> Password
+  <input type="password" id="log-pword" /> <input type="submit" />
+</form>
+<form id="register">
+  Register Email <input id="reg-email" type="email" /> Password
+  <input type="password" id="reg-pword" /> <input type="submit" />
+</form>
+<button id="save-btn" onclick="saveGameData()" disabled>Save Game</button>
+<button id="load-btn" onclick="loadGameData()" disabled>Load Game</button>
 <script>
-//Imports:
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js";import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-analytics.js";import {getAuth, onAuthStateChanged,   signInAnonymously,    createUserWithEmailAndPassword,signInWithEmailAndPassword,} from "https://www.gstatic.com/firebasejs/12.17.0/firebase-auth.js";
-import {getFirestore, doc,  setDoc,  getDoc, } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
-//Actual code:
-const firebaseConfig = {    apiKey: "AIzaSyAeINE31darFq72BB4N1WtWDARk9YPxJzY",   authDomain: "sapient-origin-462411-t7.firebaseapp.com",     projectId: "sapient-origin-462411-t7",     storageBucket: "sapient-origin-462411-t7.firebasestorage.app", messagingSenderId: "749880999520",      appId: "1:749880999520:web:9246df43f9ecb2279fcd05",  measurementId: "G-2HT9YKBXV4",};
+  //Imports:
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-analytics.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signInAnonymously,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+  } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    getDoc,
+  } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
+  //Actual code:
+  const firebaseConfig = {
+    apiKey: "AIzaSyAeINE31darFq72BB4N1WtWDARk9YPxJzY",
+    authDomain: "sapient-origin-462411-t7.firebaseapp.com",
+    projectId: "sapient-origin-462411-t7",
+    storageBucket: "sapient-origin-462411-t7.firebasestorage.app",
+    messagingSenderId: "749880999520",
+    appId: "1:749880999520:web:9246df43f9ecb2279fcd05",
+    measurementId: "G-2HT9YKBXV4",
+  };
 
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
 
-    const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
+  let currentUser = null;
 
+  // Other code
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      currentUser = user;
+      document.getElementById("status").innerText += "Email: " + user.email;
+      document.getElementById("save-btn").disabled = false;
+      document.getElementById("load-btn").disabled = false;
+    } else {
+      document.getElementById("status").innerText =
+        "Not connected. Click Play to start.";
+    }
+  });
+  async function registerWithEmail(email, password) {
+    try {
+      const credential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
+      document.getElementById("status").innerText =
+        `Registered as ${credential.user.email}.`;
+    } catch (error) {
+      console.error("Registration failed:", error);
+      document.getElementById("status").innerText =
+        `Registration error: ${error.code}`;
+    }
+  }
+  async function loginWithEmail(email, password) {
+    try {
+      const credential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
+      document.getElementById("status").innerText =
+        `Signed in as ${credential.user.email}.`;
+    } catch (error) {
+      console.error("Login failed:", error);
+      document.getElementById("status").innerText =
+        `Login error: ${error.code}`;
+    }
+  }
+  // other stuff
+  function getGameData() {
+    return {/*data*/};
+  }
+  window.saveGameData = async function () {
+    if (!currentUser) return;
+    document.getElementById("status").innerText = "Saving data securely...";
+    try {
+      const userSaveRef = doc(
+        db,
+        "PLACEHOLDER" /*collection */,
+        currentUser.uid,
+      );
+      await setDoc(userSaveRef, getGameData());
+      document.getElementById("status").innerText =
+        "Game progress cloud-saved!";
+    } catch (error) {
+      console.error("Save error:", error);
+      document.getElementById("status").innerText =
+        "Failed to write to database.";
+    }
+  };
 
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    let currentUser = null;
-
-    // Other code
-    onAuthStateChanged(auth, (user) => {if (user) {currentUser = user;document.getElementById("status").innerText += "Email: " + user.email;   document.getElementById("save-btn").disabled = false;  document.getElementById("load-btn").disabled = false;    } else {document.getElementById("status").innerText =  "Not connected. Click Play to start.";  } });
-    async function registerWithEmail(email, password) {     try {     const credential = await createUserWithEmailAndPassword(     auth,   email,        password, ); document.getElementById("status").innerText = `Registered as ${credential.user.email}.`;   } catch (error) {  console.error("Registration failed:", error); document.getElementById("status").innerText =`Registration error: ${error.code}`; } }
-    async function loginWithEmail(email, password) {      try {        const credential = await signInWithEmailAndPassword(          auth,          email,          password,        );   document.getElementById("status").innerText =          `Signed in as ${credential.user.email}.`      } catch (error) {     console.error("Login failed:", error);      document.getElementById("status").innerText =        `Login error: ${error.code}`;   }  }
-    // other stuff
-    function getGameData(){ return { /*data*/}}
-    window.saveGameData = async function () {if (!currentUser) return; document.getElementById("status").innerText = "Saving data securely..."; try {const userSaveRef = doc(db, "PLACEHOLDER" /*collection */, currentUser.uid);await setDoc(userSaveRef, getGameData());document.getElementById("status").innerText ="Game progress cloud-saved!";} catch (error) {  console.error("Save error:", error); document.getElementById("status").innerText = "Failed to write to database.";   }  };
-
-    window.loadGameData = async function () { if (!currentUser) return;  document.getElementById("status").innerText = "Fetching save file...";  try {const userSaveRef = doc(db, "PLACEHOLDER" /*collection*/, currentUser.uid);       const docSnap = await getDoc(userSaveRef);  if (docSnap.exists()) { const data = docSnap.data();    /* use data */       } else {document.getElementById("status").innerText =            "No cloud save found for this device.";        }     } catch (error) { console.error("Load error:", error); document.getElementById("status").innerText =       "Failed to retrieve database file.";      }   };
+  window.loadGameData = async function () {
+    if (!currentUser) return;
+    document.getElementById("status").innerText = "Fetching save file...";
+    try {
+      const userSaveRef = doc(
+        db,
+        "PLACEHOLDER" /*collection*/,
+        currentUser.uid,
+      );
+      const docSnap = await getDoc(userSaveRef);
+      if (docSnap.exists()) {
+        const data = docSnap.data(); /* use data */
+      } else {
+        document.getElementById("status").innerText =
+          "No cloud save found for this device.";
+      }
+    } catch (error) {
+      console.error("Load error:", error);
+      document.getElementById("status").innerText =
+        "Failed to retrieve database file.";
+    }
+  };
   // button handlers (needs jQuery)
-   $("#register").submit(function (event) { event.preventDefault(); const mail = $("#reg-email").val();    const pass = $("#reg-pword").val();      registerWithEmail(mail, pass);  });
+  $("#register").submit(function (event) {
+    event.preventDefault();
+    const mail = $("#reg-email").val();
+    const pass = $("#reg-pword").val();
+    registerWithEmail(mail, pass);
+  });
 
-    $("#login").submit(function (event) {      event.preventDefault();     const mail = $("#log-email").val();      const pass = $("#log-pword").val();     loginWithEmail(mail, pass);  });
-  </script>
+  $("#login").submit(function (event) {
+    event.preventDefault();
+    const mail = $("#log-email").val();
+    const pass = $("#log-pword").val();
+    loginWithEmail(mail, pass);
+  });
+</script>
