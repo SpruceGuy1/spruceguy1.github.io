@@ -19,7 +19,7 @@
     </script>
   </head>
   <body class="style3">
-    <h1>Element Collector v1.2.02 Alpha</h1>
+    <h1>Element Collector v1.2.03 Alpha</h1>
     <h2>
       Based on
       <a href="https://angarg12.github.io/nucleogenesis/">Nucleogenesis</a>
@@ -273,6 +273,100 @@
             fillPlayer(data.p);
             fillGens(data.gens);
             tritUpgrade = p.tritUpgrade || 1;
+            var g = ["This string will never be used", data.gens]
+            for (const key in g[1]) {
+          const generator = g[1][key];
+          gens[key].price = generator.price;
+          gens[key].pog = generator.pog;
+          if (generator.gives == "he4") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              heps += generator.amount;
+
+              setInterval(() => {
+                var R = Math.random();
+                if (R < EL.helium.he4) {
+                  p.he4 += generator.amount;
+                } else {
+                  p.he3 += generator.amount;
+                  p.he3pog += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "li6" || generator.gives == "li7") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              lips += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R <= EL.lithium.li6) {
+                  p.li6 += generator.amount;
+                } else {
+                  p.li7 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "h3") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              trps = generator.has * 0.1 * tritUpgrade;
+              setInterval(() => {
+                p.h3pog += 0.1 * tritUpgrade;
+                if (p.h3pog >= 1) {
+                  p.h3 += 1;
+                  p.h3pog -= 1;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "be9") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              beps += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R < EL.beryllium.be9) {
+                  p.be9 += generator.amount;
+                } else {
+                  p.be8 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "b11") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              bps += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R < EL.boron.b11) {
+                  p.b11 += generator.amount;
+                } else {
+                  p.b10 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              hps += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R <= EL.hydrogen.h1) {
+                  p.h1 += generator.amount;
+                } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+                  p.h2 += generator.amount;
+                } else {
+                  p.h3 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          }
+        }
           } else {
             document.getElementById("status").innerText =
               "No cloud save found for this device.";
