@@ -19,11 +19,12 @@
     </script>
   </head>
   <body class="style3">
-    <h1>Element Collector v1.1 Alpha</h1>
+    <h1>Element Collector v1.2 Alpha</h1>
     <h2>
       Based on
       <a href="https://angarg12.github.io/nucleogenesis/">Nucleogenesis</a>
     </h2>
+    <h3><a href="c.htm" target="_blank">Changelog</a></h3>
     <pre>
     1H (Hydrogen): <span id="h1">10</span> 
     2H (Deuterium): <span id="h2">0</span>
@@ -161,6 +162,7 @@
       <button id="load-btn" onclick="loadGameData()" disabled>
         Load From Cloud
       </button>
+      <span id="status"></span>
     </div>
     <script type="module">
       import { Element, Isotope, Ion, chem } from "./script.js";
