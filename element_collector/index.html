@@ -157,7 +157,7 @@
       var lips = 0;
       var trps = 0;
       var beps = 0;
-      // var bps = 0;
+      var bps = 0;
       var p = {
         h1: 10,
         h2: 0,
@@ -199,6 +199,7 @@
           boron: 0,
         },
       };
+      const defaultAchievements = { ...p.achievements };
       var EL = {
         hydrogen: {
           h1: 0.99,
@@ -381,7 +382,7 @@
       $("#3ht1").click(function () {
         if (p.h1 >= 10000) {
           gens.trt1.has++;
-          trps += 0.1;
+          trps = gens.trt1.has * 0.1 * tritUpgrade
           p.h1 -= 10000;
           setInterval(() => {
             p.h3pog += 0.1 * tritUpgrade;
@@ -400,7 +401,7 @@
           p.h1 -= 100000;
           setInterval(() => {
             var R = Math.random();
-            if (R < El.beryllium.be9) {
+            if (R < EL.beryllium.be9) {
               p.be9++;
             } else {
               p.be8++;
@@ -410,12 +411,12 @@
       });
       $("#bt1").click(() => {
         if (p.h1 >= 200000) {
-          gens.bet1.has++;
+          gens.bt1.has++;
           bps += 1;
           p.h1 -= 200000;
           setInterval(() => {
             var R = Math.random();
-            if (R < El.boron.b11) {
+            if (R < EL.boron.b11) {
               p.b11++;
             } else {
               p.b10++;
@@ -426,13 +427,13 @@
       $("#ht3").click(() => {
         if (p.h1 >= 625) {
           gens.ht3.has++;
-          hps += 150;
+          hps += 125;
           p.h1 -= 625;
           setInterval(() => {
             var R = Math.random();
-            if (R < El.hydrogen.h1) {
+            if (R < EL.hydrogen.h1) {
               p.h1 += 125;
-            } else if (R < El.hydrogen.h1 + EL.hydrogen.h2) {
+            } else if (R < EL.hydrogen.h1 + EL.hydrogen.h2) {
               p.h2++;
             } else {
               p.h3++;
@@ -453,7 +454,7 @@
       $("#reactor").click(function () {
         if (p.he3 >= 100 && !p.hasReactor) {
           p.he3 -= 100;
-          p.h3pog -= 100;
+          
           $("#reactorArea").removeAttr("hidden");
           p.hasReactor = true;
           $(this).text("Open Chemical Reactor");
@@ -532,6 +533,10 @@
             p[key] = g[0][key];
           }
         }
+        p.achievements = {
+  ...defaultAchievements,
+  ...g[0].achievements,
+};
         const nonnegative = (value) =>
           Number.isFinite(value) ? Math.max(0, value) : 0;
 
@@ -577,7 +582,7 @@
           } else if (generator.gives == "h3") {
             for (let i = 0; i < generator.has; i++) {
               gens[key].has++;
-              trps += generator.amount;
+              trps = generator.has * 0.1 * tritUpgrade
               setInterval(() => {
                 p.h3pog += 0.1 * tritUpgrade;
                 if (p.h3pog >= 1) {
@@ -667,7 +672,7 @@
         }
         if (p.be8 > 0) {
           const fraction = -Math.expm1(-Math.LN2 / chem.be_8.hl);
-          p.be8DecayRemainder += p.h3 * fraction;
+          p.be8DecayRemainder += p.be8 * fraction;
           const decayed = Math.min(p.be8, Math.floor(p.be8DecayRemainder));
           p.be8DecayRemainder -= decayed;
           p.be8 -= decayed;
