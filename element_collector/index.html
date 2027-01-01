@@ -5,6 +5,14 @@
     <title>Element Collector</title>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.8/dist/katex.min.css" integrity="sha384-Se7Zxd1Bn8rBN7OauHpSpPwjW3Whv2867nTAvv3RoPfTC/u3d6bPh4dMe9HpXi7g" crossorigin="anonymous">
+
+    <!-- The loading of KaTeX is deferred to speed up page rendering -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.8/dist/katex.min.js" integrity="sha384-VVL6UGC6kQ++b9yjM/rz1o3O3gW50Ikpf0jLI0326AjIL9ZJfO6m1jiuXDMkB5he" crossorigin="anonymous"></script>
+
+    <!-- To automatically render math in text elements, include the auto-render extension: -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.8/dist/contrib/auto-render.min.js" integrity="sha384-EuueiR9dKnqzLXvC6pAUEt3tJ1tkTlO97f7N3Ce89pwD4ImNXZ4caczsLvoGyxPi" crossorigin="anonymous"
+        onload="renderMathInElement(document.body);"></script>
     <script>
       eruda.init();
       /* function LocalSave() {
@@ -42,12 +50,15 @@
   
 <details>
   <summary>Molecules</summary>
-  H2 (Hydrogen Gas): <span id="mol-h2">0</span>
-  H2O (Water): <span id="mol-h2o">0</span>
-  O2 (Oxygen Gas): <span id="mol-o2">0</span>
+  H<sub>2</sub> (Hydrogen Gas): <span id="mol-h2">0</span>
+  B<sub>2</sub>H<sub>4</sub> (Diborane): <span id=
+  H<sub>2</sub>O (Water): <span id="mol-h2o">0</span>
+  O<sub>2</sub> (Oxygen Gas): <span id="mol-o2">0</span>
+
 </details>
 <details>
   
+
   <summary>Stats</summary>
   H generators making <span id="hps">0</span> a second
   He generators making <span id="heps">0</span> a second
@@ -140,7 +151,8 @@
       Reactor.
       <div id="reactions">
         <!-- When a reaction is unlocked, a button will show here-->
-        <button id="dihydrogen">1H + 1H -> 1H2 (hydrogen gas)</button>
+        <button id="dihydrogen">1H + 1H -> H<sub>2</sub>(hydrogen gas)</button>
+        <button id="diborane">2(11B) + 2(H<sub>2</sub>) = B<sub>2</sub>H<sub>4</sub></button>
       </div>
       <button id="closeReactor">Close</button>
     </div>
@@ -164,6 +176,7 @@
       </button>
       <span id="status"></span>
     </div>
+    <math></math>
     <script type="module">
       import { Element, Isotope, Ion, chem } from "./script.js";
       import { addFrame } from "/modules/general/messages.js";
@@ -191,6 +204,7 @@
         appId: "1:749880999520:web:9246df43f9ecb2279fcd05",
         measurementId: "G-2HT9YKBXV4",
       };
+      import katex from 'https://cdn.jsdelivr.net/npm/katex@0.19.8/dist/katex.mjs';
       const app = initializeApp(firebaseConfig);
       const analytics = getAnalytics(app);
       const auth = getAuth(app);
@@ -1078,6 +1092,12 @@
         }
       }
       setInterval(renderAchievements, 5000);
+      var test = document.createElement("div");
+      document.body.appendChild(test);
+      test.id = "test";
+    /*  katex.render("^{11}B_2 2(^1H_2)", test, {
+        throwOnError: false,
+      }); */
     </script>
   </body>
 </html>
