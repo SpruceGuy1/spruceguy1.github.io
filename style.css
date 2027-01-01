@@ -139,3 +139,13 @@ button {
   height: 128px;
   overflow: hidden;
 }
+#ec-sidebar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: auto;
+  background-color: #00ffff;
+  border-left: 1px solid #f0f;
+  padding: 10px;
+}

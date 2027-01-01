@@ -1,0 +1,1103 @@
+<!doctype html>
+<html>
+  <head>
+    <link rel="stylesheet" href="/style.css" />
+    <title>Element Collector</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.8/dist/katex.min.css" integrity="sha384-Se7Zxd1Bn8rBN7OauHpSpPwjW3Whv2867nTAvv3RoPfTC/u3d6bPh4dMe9HpXi7g" crossorigin="anonymous">
+
+    <!-- The loading of KaTeX is deferred to speed up page rendering -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.8/dist/katex.min.js" integrity="sha384-VVL6UGC6kQ++b9yjM/rz1o3O3gW50Ikpf0jLI0326AjIL9ZJfO6m1jiuXDMkB5he" crossorigin="anonymous"></script>
+
+    <!-- To automatically render math in text elements, include the auto-render extension: -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.8/dist/contrib/auto-render.min.js" integrity="sha384-EuueiR9dKnqzLXvC6pAUEt3tJ1tkTlO97f7N3Ce89pwD4ImNXZ4caczsLvoGyxPi" crossorigin="anonymous"
+        onload="renderMathInElement(document.body);"></script>
+    <script>
+      eruda.init();
+      /* function LocalSave() {
+        alert(JSON.atob(JSON.stringify([p, gens])));
+      }
+      function LocalLoad() {
+        var pr = prompt("Enter your data");
+        var g = JSON.parse(JSON.btoa(pr));
+        p = g[0];
+        gens = g[1];
+      }*/
+    </script>
+  </head>
+  <body class="style3">
+    <h1>Element Collector v1.2.04 Alpha</h1>
+    <h2>
+      Based on
+      <a href="https://angarg12.github.io/nucleogenesis/">Nucleogenesis</a>
+    </h2>
+    <h3><a href="c.htm" target="_blank">Changelog</a></h3>
+    <pre>
+    1H (Hydrogen): <span id="h1">10</span> 
+    2H (Deuterium): <span id="h2">0</span>
+    3H (Tritium): <span id="h3">0</span>
+    3He: <span id="he3">0</span> 
+    4He: <span id="he4">0</span>
+    6Li: <span id="li6">0</span>
+    7Li: <span id="li7">0</span>
+    8Be: <span id="be8">0</span>
+    9Be: <span id="be9">0</span>
+    
+    10B: <span id="b10">0</span>
+    11B: <span id="b11">0</span>
+
+  
+<details>
+  <summary>Molecules</summary>
+  H<sub>2</sub> (Hydrogen Gas): <span id="mol-h2">0</span>
+  B<sub>2</sub>H<sub>4</sub> (Diborane): <span id=
+  H<sub>2</sub>O (Water): <span id="mol-h2o">0</span>
+  O<sub>2</sub> (Oxygen Gas): <span id="mol-o2">0</span>
+
+</details>
+<details>
+  
+
+  <summary>Stats</summary>
+  H generators making <span id="hps">0</span> a second
+  He generators making <span id="heps">0</span> a second
+  Li generators making <span id="lips">0</span> a second
+  3H generators making <span id="trps">0</span> a second
+  Be generators making <span id="beps">0</span> a second
+  B generators making <span id="bps">0</span> a second 
+  eV: <span id="ev">0</span>
+  3He POG statistic: <span id="he3pog">0</span> 
+  3H POG statistic: <span id="h3pog">0</span>
+
+</details>
+  </pre>
+    <ul>
+      <li>
+        <button id="ht1">
+          Buy a Tier I Hydrogen Generator for <span id="ht1p">10</span> 1H
+        </button>
+      </li>
+      <li>
+        <button id="ht2">
+          Buy a Tier II Hydrogen Generator for <span id="ht2p">25</span> 1H
+        </button>
+      </li>
+
+      <li>
+        <button id="het1">
+          Buy a Tier I Helium Generator for <span id="het1p">500</span> 1H
+        </button>
+      </li>
+      <li>
+        <button id="ht3">
+          Buy a Tier III Hydrogen Generator for <span id="ht3p">625</span> 1H
+        </button>
+      </li>
+      <li>
+        <button id="lit1">
+          Buy a Tier I Lithium Generator for <span id="lit1p">2500</span> 1H
+        </button>
+      </li>
+      <li>
+        <button id="3ht1">
+          Buy a Tier I Tritium Generator for <span id="3ht1p">10000</span> 1H
+        </button>
+      </li>
+      <li>
+        <button id="tritUpgrade">
+          Upgrade Tritium Generator by a +0.1 multiplier for 1000 4He (current
+          multiplier: <span id="tritUpgradeMultiplier">1</span>)
+        </button>
+      </li>
+      <li>
+        <button id="reactor">Make a chemical reactor for 100 3He</button>
+      </li>
+      <li>
+        <button id="bet1">
+          Buy a Tier 1 Beryllium generator for <span id="bet1p">100000</span> 1H
+        </button>
+      </li>
+      <li>
+        <button id="bt1">
+          Buy a Tier I Boron generator for <span id="bt1p">200000</span> 1H
+        </button>
+      </li>
+    </ul>
+    <button id="save">Export Save (copy this data)</button>
+    <button id="load">Load Exported Save</button><span id="sd"></span>
+    <div id="map">
+      <figure>
+        <img src="/images/koia/lab.png" />
+        <figcaption>Lab</figcaption>
+      </figure>
+      <figure>
+        <img id="openTrade" src="/images/koia/city-center.png" />
+        <figcaption>Hydrogen Fuel Plant</figcaption>
+      </figure>
+    </div>
+    <div id="tradeArea" hidden>
+      <h2>Hydrogen Fuel Plant</h2>
+      Exchange normal 1H for isotopes and upgrades.
+      <button id="1hto3h">Exchange 1H for 3H (1H4 -> 3H)</button> We buy
+      hydrogen for tritium left as a byproduct of our fuel plant.
+      <button id="acf1hto3h">Toggle auto-configuration</button><br />
+      <button id="closeTrade">Close</button>
+    </div>
+    <div id="reactorArea" hidden>
+      <h2>Chemical Reactor</h2>
+      This reactor allows you to combine elements, molecules, and ions to get
+      new molecules. In order to do fusion or fission, you must get the Nuclear
+      Reactor.
+      <div id="reactions">
+        <!-- When a reaction is unlocked, a button will show here-->
+        <button id="dihydrogen">1H + 1H -> H<sub>2</sub>(hydrogen gas)</button>
+        <button id="diborane">2(11B) + 2(H<sub>2</sub>) = B<sub>2</sub>H<sub>4</sub></button>
+      </div>
+      <button id="closeReactor">Close</button>
+    </div>
+    <div id="ec-sidebar">
+      <!-- Achievements -->
+    </div>
+    <div id="google-login">
+      <form id="login">
+        Login Email <input id="log-email" type="email" /> Password
+        <input type="password" id="log-pword" /> <input type="submit" />
+      </form>
+      <form id="register">
+        Register Email <input id="reg-email" type="email" /> Password
+        <input type="password" id="reg-pword" /> <input type="submit" />
+      </form>
+      <button id="save-btn" onclick="saveGameData()" disabled>
+        Save To Cloud
+      </button>
+      <button id="load-btn" onclick="loadGameData()" disabled>
+        Load From Cloud
+      </button>
+      <span id="status"></span>
+    </div>
+    <math></math>
+    <script type="module">
+      import { Element, Isotope, Ion, chem } from "./script.js";
+      import { addFrame } from "/modules/general/messages.js";
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-app.js";
+      import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-analytics.js";
+      import {
+        getAuth,
+        onAuthStateChanged,
+        signInAnonymously,
+        createUserWithEmailAndPassword,
+        signInWithEmailAndPassword,
+      } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-auth.js";
+      import {
+        getFirestore,
+        doc,
+        setDoc,
+        getDoc,
+      } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
+      const firebaseConfig = {
+        apiKey: "AIzaSyAeINE31darFq72BB4N1WtWDARk9YPxJzY",
+        authDomain: "sapient-origin-462411-t7.firebaseapp.com",
+        projectId: "sapient-origin-462411-t7",
+        storageBucket: "sapient-origin-462411-t7.firebasestorage.app",
+        messagingSenderId: "749880999520",
+        appId: "1:749880999520:web:9246df43f9ecb2279fcd05",
+        measurementId: "G-2HT9YKBXV4",
+      };
+      import katex from 'https://cdn.jsdelivr.net/npm/katex@0.19.8/dist/katex.mjs';
+      const app = initializeApp(firebaseConfig);
+      const analytics = getAnalytics(app);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      let currentUser = null;
+      onAuthStateChanged(auth, (user) => {
+        if (user) {
+          currentUser = user;
+          document.getElementById("status").innerText += "Email: " + user.email;
+          document.getElementById("save-btn").disabled = false;
+          document.getElementById("load-btn").disabled = false;
+        } else {
+          document.getElementById("status").innerText =
+            "Not connected. Click Play to start.";
+        }
+      });
+      async function registerWithEmail(email, password) {
+        try {
+          const credential = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password,
+          );
+          document.getElementById("status").innerText =
+            `Registered as ${credential.user.email}.`;
+        } catch (error) {
+          console.error("Registration failed:", error);
+          document.getElementById("status").innerText =
+            `Registration error: ${error.code}`;
+        }
+      }
+      async function loginWithEmail(email, password) {
+        try {
+          const credential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password,
+          );
+          document.getElementById("status").innerText =
+            `Signed in as ${credential.user.email}.`;
+        } catch (error) {
+          console.error("Login failed:", error);
+          document.getElementById("status").innerText =
+            `Login error: ${error.code}`;
+        }
+      }
+      function getGameData() {
+        return { p: p, gens: gens, tritUpgrade: tritUpgrade || 1 };
+      }
+      window.saveGameData = async function () {
+        if (!currentUser) return;
+        document.getElementById("status").innerText = "Saving data securely...";
+        try {
+          const userSaveRef = doc(
+            db,
+            "ec_saves" /*collection */,
+            currentUser.uid,
+          );
+          await setDoc(userSaveRef, getGameData());
+          document.getElementById("status").innerText =
+            "Game progress cloud-saved!";
+        } catch (error) {
+          console.error("Save error:", error);
+          document.getElementById("status").innerText =
+            "Failed to write to database.";
+        }
+      };
+      window.loadGameData = async function () {
+        if (!currentUser) return;
+        document.getElementById("status").innerText = "Fetching save file...";
+        try {
+          const userSaveRef = doc(
+            db,
+            "ec_saves" /*collection*/,
+            currentUser.uid,
+          );
+          const docSnap = await getDoc(userSaveRef);
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            fillPlayer(data.p);
+            fillGens(data.gens);
+            tritUpgrade = p.tritUpgrade || 1;
+            var g = ["This string will never be used", data.gens];
+            for (const key in g[1]) {
+              const generator = g[1][key];
+              gens[key].price = generator.price;
+              gens[key].pog = generator.pog;
+              if (generator.gives == "he4") {
+                for (let i = 0; i < generator.has; i++) {
+                  heps += generator.amount;
+
+                  setInterval(() => {
+                    var R = Math.random();
+                    if (R < EL.helium.he4) {
+                      p.he4 += generator.amount;
+                    } else {
+                      p.he3 += generator.amount;
+                      p.he3pog += generator.amount;
+                    }
+                    update();
+                  }, 1000);
+                }
+              } else if (generator.gives == "li6" || generator.gives == "li7") {
+                for (let i = 0; i < generator.has; i++) {
+                  lips += generator.amount;
+                  setInterval(() => {
+                    var R = Math.random();
+                    if (R <= EL.lithium.li6) {
+                      p.li6 += generator.amount;
+                    } else {
+                      p.li7 += generator.amount;
+                    }
+                    update();
+                  }, 1000);
+                }
+              } else if (generator.gives == "h3") {
+                for (let i = 0; i < generator.has; i++) {
+                  trps = generator.has * 0.1 * tritUpgrade;
+                  setInterval(() => {
+                    p.h3pog += 0.1 * tritUpgrade;
+                    if (p.h3pog >= 1) {
+                      p.h3 += 1;
+                      p.h3pog -= 1;
+                    }
+                    update();
+                  }, 1000);
+                }
+              } else if (generator.gives == "be9") {
+                for (let i = 0; i < generator.has; i++) {
+                  beps += generator.amount;
+                  setInterval(() => {
+                    var R = Math.random();
+                    if (R < EL.beryllium.be9) {
+                      p.be9 += generator.amount;
+                    } else {
+                      p.be8 += generator.amount;
+                    }
+                    update();
+                  }, 1000);
+                }
+              } else if (generator.gives == "b11") {
+                for (let i = 0; i < generator.has; i++) {
+                  bps += generator.amount;
+                  setInterval(() => {
+                    var R = Math.random();
+                    if (R < EL.boron.b11) {
+                      p.b11 += generator.amount;
+                    } else {
+                      p.b10 += generator.amount;
+                    }
+                    update();
+                  }, 1000);
+                }
+              } else {
+                for (let i = 0; i < generator.has; i++) {
+                  hps += generator.amount;
+                  setInterval(() => {
+                    var R = Math.random();
+                    if (R <= EL.hydrogen.h1) {
+                      p.h1 += generator.amount;
+                    } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+                      p.h2 += generator.amount;
+                    } else {
+                      p.h3 += generator.amount;
+                    }
+                    update();
+                  }, 1000);
+                }
+              }
+            }
+          } else {
+            document.getElementById("status").innerText =
+              "No cloud save found for this device.";
+          }
+        } catch (error) {
+          console.error("Load error:", error);
+          document.getElementById("status").innerText =
+            "Failed to retrieve database file.";
+        }
+      };
+      $("#register").submit(function (event) {
+        event.preventDefault();
+        const mail = $("#reg-email").val();
+        const pass = $("#reg-pword").val();
+        registerWithEmail(mail, pass);
+      });
+      $("#login").submit(function (event) {
+        event.preventDefault();
+        const mail = $("#log-email").val();
+        const pass = $("#log-pword").val();
+        loginWithEmail(mail, pass);
+      });
+      /*function fillPlayer(player) {
+        for (let key in p) {
+          if (typeof p[key] == "object") {
+            for (let key2 in p[key]) {
+              if (player[key][key2]) {
+                p[key[key2]] = player[key][key2];
+              }
+            }
+          }
+          if (player[key]) {
+            p[key] = player[key];
+          }
+        }
+      }*/
+      function fillPlayer(player) {
+        for (const key in p) {
+          if (!Object.hasOwn(player, key)) continue;
+          if (typeof p[key] === "object" && p[key] !== null) {
+            p[key] = { ...p[key], ...player[key] };
+          } else {
+            p[key] = player[key];
+          }
+        }
+        return p;
+      }
+      function fillGens(g) {
+        for (let k in gens) {
+          if (g[k]) {
+            gens[k] = g[k];
+          }
+        }
+      }
+      $("body").append(addFrame());
+      // $("tradeArea").removeAtt("hidden");
+      var h3stock = 20;
+      var hps = 0;
+      var heps = 0;
+      var lips = 0;
+      var trps = 0;
+      var beps = 0;
+      var bps = 0;
+      var p = {
+        h1: 10,
+        h2: 0,
+        h3: 0,
+        h3DecayRemainder: 0,
+        he3: 0,
+        he3pog: 0,
+        he4: 0,
+        li6: 0,
+        li7: 0,
+        be8: 0,
+        be8DecayRemainder: 0,
+        be9: 0,
+        b10: 0,
+        b11: 0,
+        ev: 0,
+        molecules: {
+          H2: 0,
+          H2O: 0,
+          O2: 0,
+        },
+        hasReactor: false,
+        reactions: {
+          dihydrogen: true,
+          water: false,
+          dioxygen: false,
+        },
+        achievements: {
+          chemist: true,
+          hgen: false,
+          hydrogen: 0,
+          tierUp: false,
+          helium: 0,
+          radio: false,
+          lithium: 0,
+          gettingAnUpgrade: false,
+          reactor: false,
+          dontBurnHydrogen: false,
+          beryllium: 0,
+          boron: 0,
+        },
+      };
+      const defaultAchievements = { ...p.achievements };
+      var EL = {
+        hydrogen: {
+          h1: 0.99,
+          h2: 0.009,
+          h3: 0.0009,
+        },
+        helium: {
+          he3: 0.05,
+          he4: 0.95,
+        },
+        lithium: {
+          li7: 0.925,
+          li6: 0.075,
+        },
+        beryllium: {
+          be8: 0.01,
+          be9: 0.99,
+        },
+        boron: {
+          b10: 0.01,
+          b11: 0.99,
+        },
+      };
+
+      var gens = {
+        ht1: {
+          name: "Tier I Hydrogen generator",
+          gives: "h1",
+          amount: 1,
+          // cost: chem.h1,
+          price: 10,
+          pog: 10,
+          has: 0,
+        },
+        ht2: {
+          name: "Tier II Hydrogen generator",
+          gives: "h1",
+          amount: 5,
+          // cost: chem.h1,
+          price: 25,
+          pog: 25,
+          has: 0,
+        },
+        ht3: {
+          name: "Tier III Hydrogen generator",
+          gives: "h1",
+          amount: 125,
+          price: 625,
+          pog: 625,
+          has: 0,
+        },
+        het1: {
+          name: "Tier I Helium generator",
+          gives: "he4",
+          amount: 1,
+          //cost: chem.h1,
+          price: 500,
+          pog: 500,
+          has: 0,
+        },
+        lit1: {
+          name: "Tier I Lithium generator",
+          gives: "li7",
+          amount: 1,
+          //cost: chem.h1,
+          price: 2500,
+          pog: 2500,
+          has: 0,
+        },
+        trt1: {
+          name: "Tier I Tritium generator",
+          gives: "h3",
+          amount: 1,
+          //cost: chem.h1,
+          price: 10000,
+          pog: 10000,
+          has: 0,
+        },
+        bet1: {
+          name: "Tier I Beryllium generator",
+          gives: "be9",
+          amount: 1,
+          price: 100000,
+          pog: 100000,
+          has: 0,
+        },
+        bt1: {
+          name: "Tier I Boron generator",
+          gives: "b11",
+          amount: 1,
+          price: 200000,
+          pog: 100000,
+          has: 0,
+        },
+      };
+      $("#ht1").click(function () {
+        if (p.h1 >= gens.ht1.price) {
+          p.h1 -= gens.ht1.price;
+          gens.ht1.has++;
+          hps += gens.ht1.amount;
+
+          setInterval(() => {
+            var R = Math.random();
+            if (R <= EL.hydrogen.h1) {
+              p.h1 += gens.ht1.amount;
+            } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+              p.h2 += gens.ht1.amount;
+            } else {
+              p.h3 += gens.ht1.amount;
+            }
+            update();
+          }, 1000);
+          gens.ht1.pog *= 1.1;
+          gens.ht1.price = Math.round(gens.ht1.pog);
+          update();
+        }
+      });
+      $("#ht2").click(function () {
+        if (p.h1 >= gens.ht2.price) {
+          p.h1 -= gens.ht2.price;
+          gens.ht2.has++;
+          hps += gens.ht2.amount;
+          setInterval(() => {
+            var R = Math.random();
+            if (R <= EL.hydrogen.h1) {
+              p.h1 += gens.ht2.amount;
+            } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+              p.h2 += gens.ht2.amount;
+            } else {
+              p.h3 += gens.ht2.amount;
+            }
+            update();
+          }, 1000);
+          gens.ht2.pog *= 1.2;
+          gens.ht2.price = Math.round(gens.ht2.pog);
+          update();
+        }
+      });
+      $("#het1").click(function () {
+        if (p.h1 >= gens.het1.price) {
+          p.h1 -= gens.het1.price;
+          gens.het1.has++;
+          heps += gens.het1.amount;
+          setInterval(() => {
+            var R = Math.random();
+            if (R <= EL.helium.he3) {
+              p.he3 += gens.het1.amount;
+              p.he3pog += gens.het1.amount;
+            } else {
+              p.he4 += gens.het1.amount;
+            }
+            update();
+          }, 1000);
+          gens.het1.pog *= 1.3;
+          gens.het1.price = Math.round(gens.het1.pog);
+          update();
+        }
+      });
+      $("#lit1").click(function () {
+        if (p.h1 >= gens.lit1.price) {
+          p.h1 -= gens.lit1.price;
+          gens.lit1.has++;
+          lips += gens.lit1.amount;
+          setInterval(() => {
+            var R = Math.random();
+            if (R <= EL.lithium.li6) {
+              p.li6 += gens.lit1.amount;
+            } else {
+              p.li7 += gens.lit1.amount;
+            }
+            update();
+          }, 1000);
+          gens.lit1.pog *= 1.4;
+          gens.lit1.price = Math.round(gens.lit1.pog);
+          update();
+        }
+      });
+      p.h3pog = 0;
+      var tritUpgrade = 1;
+      $("#3ht1").click(function () {
+        if (p.h1 >= 10000) {
+          gens.trt1.has++;
+          trps = gens.trt1.has * 0.1 * tritUpgrade;
+          p.h1 -= 10000;
+          setInterval(() => {
+            p.h3pog += 0.1 * tritUpgrade;
+            if (p.h3pog >= 1) {
+              p.h3 += Math.floor(p.h3pog);
+              p.h3pog -= Math.floor(p.h3pog);
+            }
+            update();
+          }, 1000);
+        }
+      });
+      $("#bet1").click(() => {
+        if (p.h1 >= 100000) {
+          gens.bet1.has++;
+          beps += 1;
+          p.h1 -= 100000;
+          setInterval(() => {
+            var R = Math.random();
+            if (R < EL.beryllium.be9) {
+              p.be9++;
+            } else {
+              p.be8++;
+            }
+          }, 1000);
+        }
+      });
+      $("#bt1").click(() => {
+        if (p.h1 >= 200000) {
+          gens.bt1.has++;
+          bps += 1;
+          p.h1 -= 200000;
+          setInterval(() => {
+            var R = Math.random();
+            if (R < EL.boron.b11) {
+              p.b11++;
+            } else {
+              p.b10++;
+            }
+          }, 1000);
+        }
+      });
+      $("#ht3").click(() => {
+        if (p.h1 >= gens.ht3.price) {
+          gens.ht3.has++;
+          hps += 125;
+          p.h1 -= gens.ht3.price;
+          gens.ht3.pog *= 1.1;
+          gens.ht3.price = Math.floor(gens.ht3.pog);
+          setInterval(() => {
+            var R = Math.random();
+            if (R < EL.hydrogen.h1) {
+              p.h1 += 125;
+            } else if (R < EL.hydrogen.h1 + EL.hydrogen.h2) {
+              p.h2++;
+            } else {
+              p.h3++;
+            }
+          }, 1000);
+        }
+      });
+
+      $("#tritUpgrade").click(function () {
+        if (p.he4 >= 1000) {
+          p.he4 -= 1000;
+          tritUpgrade += 0.1;
+          trps = tritUpgrade * 0.1 * gens.trt1.has;
+          update();
+        }
+      });
+
+      $("#reactor").click(function () {
+        if (p.he3 >= 100 && !p.hasReactor) {
+          p.he3 -= 100;
+
+          $("#reactorArea").removeAttr("hidden");
+          p.hasReactor = true;
+          $(this).text("Open Chemical Reactor");
+        } else if (p.hasReactor) {
+          $("#reactorArea").removeAttr("hidden");
+        }
+      });
+      $("#closeReactor").click(function () {
+        $("#reactorArea").attr("hidden", "true");
+      });
+      // Reactions
+      $("#dihydrogen").click(function () {
+        if (p.h1 >= 2) {
+          p.h1 -= 2;
+          // Add 1H2 to inventory (not implemented yet)
+          p.molecules.H2++;
+          update();
+        }
+      });
+
+      function update() {
+        $("#h1").text(p.h1);
+        $("#h2").text(p.h2);
+        $("#h3").text(p.h3);
+        $("#he3").text(p.he3);
+        $("#he4").text(p.he4);
+        $("#li6").text(p.li6);
+        $("#li7").text(p.li7);
+        $("#lit1p").text(gens.lit1.price);
+        $("#3ht1p").text(gens.trt1.price);
+        $("#tritUpgradeMultiplier").text(tritUpgrade.toFixed(1));
+
+        $("#ht1p").text(gens.ht1.price);
+        $("#ht2p").text(gens.ht2.price);
+        $("#ht3p").text(gens.ht3.price);
+        $("#het1p").text(gens.het1.price);
+        $("#mol-h2").text(p.molecules?.H2 || 0);
+        $("#mol-h2o").text(p.molecules?.H2O || 0);
+        $("#mol-o2").text(p.molecules?.O2 || 0);
+        $("#hps").text(hps);
+        $("#heps").text(heps);
+        $("#lips").text(lips);
+        $("#trps").text(trps);
+        $("#h3pog").text(p.h3pog);
+        $("#he3pog").text(p.he3pog);
+        $("#beps").text(beps);
+        $("#be8").text(p.be8);
+        $("#be9").text(p.be9);
+
+        $("#b10").text(p.b10);
+        $("#b11").text(p.b11);
+        $("#ev").text(p.ev);
+        $("#bps").text(bps);
+      }
+      /*function LocalSave() {
+        alert(JSON.atob(JSON.stringify([p, gens])));
+      }
+      function LocalLoad() {
+        var pr = prompt("Enter your data");
+        var g = JSON.parse(JSON.btoa(pr));
+        p = g[0];
+        gens = g[1];
+      }*/
+      function LocalSave() {
+        p.tritUpgrade = tritUpgrade;
+        alert(btoa(JSON.stringify([p, gens])));
+        $("#sd").text(btoa(JSON.stringify([p, gens])));
+      }
+      function LocalLoad() {
+        var pr = prompt("Enter your data");
+        var g = JSON.parse(atob(pr));
+        tritUpgrade = g[0].tritUpgrade || 1;
+        for (const key in g[0]) {
+          if (g[0].hasOwnProperty(key)) {
+            p[key] = g[0][key];
+          }
+        }
+        p.achievements = {
+          ...defaultAchievements,
+          ...g[0].achievements,
+        };
+        const nonnegative = (value) =>
+          Number.isFinite(value) ? Math.max(0, value) : 0;
+
+        p.h3 = Math.floor(nonnegative(g[0].h3));
+        p.he3 = Math.floor(nonnegative(g[0].he3));
+        p.h3pog = nonnegative(g[0].h3pog);
+
+        const savedDecay = nonnegative(g[0].h3DecayRemainder);
+        p.h3DecayRemainder = savedDecay < 1 && p.h3 > 0 ? savedDecay : 0;
+        for (const key in g[1]) {
+          const generator = g[1][key];
+          gens[key].price = generator.price;
+          gens[key].pog = generator.pog;
+          if (generator.gives == "he4") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              heps += generator.amount;
+
+              setInterval(() => {
+                var R = Math.random();
+                if (R < EL.helium.he4) {
+                  p.he4 += generator.amount;
+                } else {
+                  p.he3 += generator.amount;
+                  p.he3pog += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "li6" || generator.gives == "li7") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              lips += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R <= EL.lithium.li6) {
+                  p.li6 += generator.amount;
+                } else {
+                  p.li7 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "h3") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              trps = generator.has * 0.1 * tritUpgrade;
+              setInterval(() => {
+                p.h3pog += 0.1 * tritUpgrade;
+                if (p.h3pog >= 1) {
+                  p.h3 += 1;
+                  p.h3pog -= 1;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "be9") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              beps += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R < EL.beryllium.be9) {
+                  p.be9 += generator.amount;
+                } else {
+                  p.be8 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else if (generator.gives == "b11") {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              bps += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R < EL.boron.b11) {
+                  p.b11 += generator.amount;
+                } else {
+                  p.b10 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          } else {
+            for (let i = 0; i < generator.has; i++) {
+              gens[key].has++;
+              hps += generator.amount;
+              setInterval(() => {
+                var R = Math.random();
+                if (R <= EL.hydrogen.h1) {
+                  p.h1 += generator.amount;
+                } else if (R <= EL.hydrogen.h2 + EL.hydrogen.h1) {
+                  p.h2 += generator.amount;
+                } else {
+                  p.h3 += generator.amount;
+                }
+                update();
+              }, 1000);
+            }
+          }
+        }
+        update();
+      }
+      $("#save").click(function () {
+        LocalSave();
+      });
+      $("#load").click(function () {
+        LocalLoad();
+      });
+      /*setInterval(() => {
+        if (p.h3) {
+          var halflife = chem.h_3.hl;
+          var decayRate = Math.log(2) / halflife;
+          var decayedAmount = p.h3 * decayRate;
+          if (p.he3pog == undefined) p.he3pog = p.he3;
+          p.h3pog -= decayedAmount;
+          p.he3pog += decayedAmount;
+          p.h3 = Math.floor(p.h3pog);
+          p.he3 = Math.floor(p.he3pog);
+        }
+        update();
+      }, 1000);*/
+      setInterval(() => {
+        if (p.h3 > 0) {
+          // Expected fraction that decays during one second.
+          const fraction = -Math.expm1(-Math.LN2 / chem.h_3.hl);
+          p.h3DecayRemainder += p.h3 * fraction;
+
+          const decayed = Math.min(p.h3, Math.floor(p.h3DecayRemainder));
+          p.h3DecayRemainder -= decayed;
+          p.h3 -= decayed;
+          p.he3 += decayed;
+          p.ev += 18600 * decayed;
+        }
+        if (p.be8 > 0) {
+          const fraction = -Math.expm1(-Math.LN2 / chem.be_8.hl);
+          p.be8DecayRemainder += p.be8 * fraction;
+          const decayed = Math.min(p.be8, Math.floor(p.be8DecayRemainder));
+          p.be8DecayRemainder -= decayed;
+          p.be8 -= decayed;
+          p.he4 += 2 * decayed;
+          p.ev += 91840 * decayed;
+        }
+
+        if (p.h3 === 0) {
+          p.h3DecayRemainder = 0;
+        }
+
+        update();
+      }, 1000);
+      $("#openTrade").click(function () {
+        $("tradeArea").removeAttr("hidden");
+        $("#tradeArea").show();
+      });
+      $("#closeTrade").click(function () {
+        $("tradeArea").attr("hidden", "true");
+        $("#tradeArea").hide();
+      });
+      $("#1hto3h").click(function () {
+        if (p.h1 >= 4 && h3stock > 0) {
+          p.h1 -= 4;
+          p.h3 += 1;
+          h3stock -= 1;
+          update();
+        }
+      });
+      var isACF = false;
+      var autoConfigInterval = null;
+      $("#acf1hto3h").click(function () {
+        if (!isACF) {
+          isACF = true;
+          autoConfigInterval = setInterval(() => {
+            if (p.h1 >= 4 && h3stock > 0) {
+              p.h1 -= 4;
+              p.h3 += 1;
+              h3stock -= 1;
+              update();
+            }
+          }, 1000);
+        } else {
+          isACF = false;
+          clearInterval(autoConfigInterval);
+        }
+      });
+      setInterval(() => {
+        h3stock = 20;
+      }, 30000);
+      var renderedAchievements = {
+        chemist: false,
+        hgen: false,
+        hydrogen: false,
+        tierUp: false,
+
+        helium: false,
+        radio: false,
+        lithium: false,
+        gettingAnUpgrade: false,
+        reactor: false,
+        dontBurnHydrogen: false,
+      };
+      const names = {
+        chemist: "Chemist - start the game",
+        hgen: "Hydrogen Generator - get a tier I hydrogen generator",
+        hydrogen: (level) =>
+          "Hydrogen " + level + " - collect a certain amount of hydrogen",
+        tierUp: "Tier Up - Get a tier II hydrogen generator",
+        helium: (level) =>
+          "Helium " + level + " - collect a certain amount of helium",
+        radio: "Radioactive - get a radioactive isotope",
+        lithium: (level) =>
+          "Lithium " + level + " - collect a certain amount of lithium",
+        gettingAnUpgrade: "Getting an Upgrade - upgrade your tritium generator",
+        reactor: "Reactor - build a reactor",
+        dontBurnHydrogen:
+          "Don't Burn Hydrogen - react H2 and O2 for an explosive surprise! ",
+        beryllium: (level) =>
+          `Beryllium ${level} - collect a certain amount of beryllium`,
+        boron: (level) => `Boron ${level} - collect a certain amount of borom`,
+      };
+      /*const conditions = {
+        chemist: true,
+        hgen: gens.ht1.has > 0,
+        hydrogen: (level) => p.h1 >= 10 ** level,
+        tierUp: gens.ht2.has > 0,
+        helium: (level) => p.he4 >= 10 ** level,
+        radio: p.h3 > 0,
+        lithium: (level) => p.li7 >= 10 ** level,
+        gettingAnUpgrade: tritUpgrade > 1,
+        reactor: p.hasReactor,
+        dontBurnHydrogen: p.molecules.H2O > 0, // 2(H2) + O2 -> 2(H2O) and explodes
+      }*/
+      const conditions = {
+        chemist: true,
+        hgen: () => gens.ht1.has > 0,
+        hydrogen: (level) => p.h1 >= 10 ** level,
+        tierUp: () => gens.ht2.has > 0,
+        helium: (level) => p.he4 >= 10 ** level,
+        radio: () => p.h3 > 0,
+        lithium: (level) => p.li7 >= 10 ** level,
+        gettingAnUpgrade: () => tritUpgrade > 1,
+        reactor: () => p.hasReactor,
+        dontBurnHydrogen: () => p.molecules.H2O > 0,
+        beryllium: (level) => p.be9 >= 10 ** level,
+        boron: (level) => p.b11 >= 10 ** level,
+      };
+      function renderAchievements() {
+        $("#ec-sidebar").html("<h2>Achievements</h2>");
+        for (const key in p.achievements) {
+          var co =
+            typeof conditions[key] == "function"
+              ? conditions[key](p.achievements[key] + 1)
+              : conditions[key];
+          if (co) {
+            if (typeof p.achievements[key] == "number") {
+              p.achievements[key]++;
+            } else {
+              p.achievements[key] = true;
+            }
+          }
+          if (p.achievements[key]) {
+            var na = names[key];
+            if (typeof na === "function") {
+              na = na(p.achievements[key]);
+            }
+            $("#ec-sidebar").append(
+              "<img src='/mmorg/trophy.png'/><p>" + na + "</p>",
+            );
+            renderedAchievements[key] = true;
+          }
+        }
+      }
+      setInterval(renderAchievements, 5000);
+      var test = document.createElement("div");
+      document.body.appendChild(test);
+      test.id = "test";
+    /*  katex.render("^{11}B_2 2(^1H_2)", test, {
+        throwOnError: false,
+      }); */
+    </script>
+  </body>
+</html>
